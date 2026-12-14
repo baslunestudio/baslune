@@ -1,0 +1,8 @@
+{
+  "name": "BASLUNE",
+  "description": "BASLUNE Brand Identity System \u0026 Visual Showcase — Future Technology and Understated Luxury.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

@@ -1,0 +1,12 @@
+<svg viewBox="0 0 420 420" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <circle cx="210" cy="210" r="196" fill="#111315" stroke="#C2A678" stroke-width="6" />
+  <circle cx="210" cy="210" r="168" stroke="#B4BBC4" stroke-opacity="0.35" stroke-width="2" />
+  <circle cx="210" cy="210" r="142" stroke="#C2A678" stroke-opacity="0.55" stroke-width="2" />
+  <g transform="translate(86, 86) scale(1.24)">
+    <path d="M 109 14 C 58 17, 25 60, 26 105 C 26 130, 36 151, 51 164 C 44 148, 41 128, 43 106 C 47 64, 73 28, 109 14 Z" fill="#EFE6D5" />
+    <path d="M 138 18 C 102 20, 74 37, 62 63 C 76 46, 97 38, 115 41 C 127 44, 132 56, 129 73 L 146 57 C 147 41, 143 27, 138 18 Z" fill="#EFE6D5" />
+    <path d="M 52 165 L 106 52 L 114 82 L 73 144 Z" fill="#EFE6D5" />
+    <path fill-rule="evenodd" clip-rule="evenodd" d="M 94 103 C 122 101, 142 116, 140 139 C 138 159, 117 171, 91 167 C 76 164, 64 156, 56 146 L 74 134 C 81 146, 93 151, 105 149 C 117 146, 122 135, 119 125 C 115 116, 104 113, 91 116 Z" fill="#EFE6D5" />
+    <path d="M 149 48 L 122 76 L 122 90 L 145 90 L 145 104 L 136 104 L 136 112 L 160 112 C 159 132, 149 149, 134 162 C 156 151, 173 128, 174 98 L 150 98 L 150 85 L 164 48 Z" fill="#C2A678" />
+  </g>
+</svg>

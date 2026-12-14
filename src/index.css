@@ -1,0 +1,483 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ==========================================================================
+   BASLUNE STUDIO — BOTANICAL SAGE, WARM CREAM & DEEP CHARCOAL DESIGN SYSTEM
+   Calm, architectural creative technology studio identity.
+   Zero purple or neon; WCAG AA+ contrast in Light & Dark modes.
+   ========================================================================== */
+
+:root {
+  /* Core Surfaces */
+  --bg-canvas: #F7F5EE;
+  --bg-surface: #FDFCF8;
+  --bg-elevated: #EEECE2;
+  --bg-elevated-hover: #E5E2D4;
+
+  /* Distinct Subtle Section Bands */
+  --band-hero: #F7F5EE;
+  --band-services: #EFECE3;
+  --band-founder: #F7F5EE;
+  --band-skills: #E9EFE9;
+  --band-work: #F7F5EE;
+  --band-graphic: #EFECE3;
+  --band-social: #E7EDE6;
+  --band-cv: #F7F5EE;
+  --band-showcase: #E7EDE6;
+  --band-pricing: #EFECE3;
+  --band-story: #F1EFE7;
+  --band-contact: #EAE7DC;
+
+  /* Typography & Ink Hierarchy */
+  --ink-primary: #181D1A;
+  --ink-secondary: #434E47;
+  --ink-muted: #6C7870;
+
+  /* Soft Sage & Botanical Green Palette */
+  --accent-primary: #4B6B55;
+  --accent-primary-hover: #3D5946;
+  --accent-primary-ink: #FDFCF8;
+  --accent-sage: #7A9A84;
+  --accent-sage-soft: #C8D8CC;
+  --accent-sage-wash: rgba(75, 107, 85, 0.11);
+  --accent-sage-ink: #385442;
+
+  /* Warm Botanical Secondary Tones (Used across subcomponents & charts) */
+  --accent-champagne: #4B6B55;
+  --accent-champagne-ink: #385442;
+  --accent-champagne-wash: rgba(75, 107, 85, 0.11);
+  --border-champagne: rgba(75, 107, 85, 0.28);
+
+  --accent-coral: #B54D3E;
+  --accent-coral-wash: rgba(181, 77, 62, 0.1);
+
+  --sage-surface: #E3EBE4;
+  --sage-surface-wash: rgba(227, 235, 228, 0.85);
+  --sage-surface-ink: #35503F;
+
+  --cream-surface: #F2EEE4;
+  --cream-surface-wash: rgba(242, 238, 228, 0.9);
+  --cream-surface-ink: #3B463F;
+
+  --moss-surface: #DDE6DF;
+  --moss-surface-wash: rgba(221, 230, 223, 0.85);
+  --moss-surface-ink: #2E4838;
+
+  --stone-surface: #E7E6DF;
+  --stone-surface-wash: rgba(231, 230, 223, 0.85);
+  --stone-surface-ink: #3E4742;
+
+  /* Legacy-safe semantic aliases mapped cleanly to Sage & Cream */
+  --pastel-lavender: var(--sage-surface);
+  --pastel-lavender-wash: var(--sage-surface-wash);
+  --pastel-lavender-ink: var(--sage-surface-ink);
+  --pastel-mint: var(--moss-surface);
+  --pastel-mint-wash: var(--moss-surface-wash);
+  --pastel-mint-ink: var(--moss-surface-ink);
+  --pastel-sky: var(--stone-surface);
+  --pastel-sky-wash: var(--stone-surface-wash);
+  --pastel-sky-ink: var(--stone-surface-ink);
+  --pastel-blush: var(--cream-surface);
+  --pastel-blush-wash: var(--cream-surface-wash);
+  --pastel-blush-ink: var(--cream-surface-ink);
+
+  /* Hairlines & Elevations */
+  --border-hairline: rgba(24, 29, 26, 0.11);
+  --border-strong: rgba(24, 29, 26, 0.2);
+  --border-accent: rgba(75, 107, 85, 0.35);
+
+  --shadow-soft: 0 14px 34px -18px rgba(24, 29, 26, 0.1), 0 2px 8px -2px rgba(24, 29, 26, 0.04);
+  --shadow-hover: 0 24px 48px -18px rgba(56, 84, 66, 0.16), 0 6px 16px -4px rgba(24, 29, 26, 0.08);
+
+  --sage-beam-color: rgba(122, 154, 132, 0.72);
+  --sage-beam-glow: rgba(122, 154, 132, 0.24);
+
+  --font-ltr: 'Plus Jakarta Sans', 'IBM Plex Sans Arabic', system-ui, -apple-system, sans-serif;
+  --font-serif-accent: 'Cormorant Garamond', Georgia, serif;
+  --font-rtl: 'IBM Plex Sans Arabic', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+.dark {
+  --bg-canvas: #111513;
+  --bg-surface: #181E1A;
+  --bg-elevated: #202823;
+  --bg-elevated-hover: #28332C;
+
+  --band-hero: #111513;
+  --band-services: #151B17;
+  --band-founder: #111513;
+  --band-skills: #141C17;
+  --band-work: #111513;
+  --band-graphic: #151B17;
+  --band-social: #121A15;
+  --band-cv: #111513;
+  --band-showcase: #121A15;
+  --band-pricing: #151B17;
+  --band-story: #161C18;
+  --band-contact: #181E1A;
+
+  --ink-primary: #F2EFE7;
+  --ink-secondary: #BCC5BE;
+  --ink-muted: #8C9890;
+
+  --accent-primary: #8EB398;
+  --accent-primary-hover: #A3C4AC;
+  --accent-primary-ink: #111513;
+  --accent-sage: #8EB398;
+  --accent-sage-soft: #314437;
+  --accent-sage-wash: rgba(142, 179, 152, 0.15);
+  --accent-sage-ink: #B3D1BB;
+
+  --accent-champagne: #8EB398;
+  --accent-champagne-ink: #B3D1BB;
+  --accent-champagne-wash: rgba(142, 179, 152, 0.15);
+  --border-champagne: rgba(142, 179, 152, 0.28);
+
+  --accent-coral: #E58173;
+  --accent-coral-wash: rgba(229, 129, 115, 0.16);
+
+  --sage-surface: #202B24;
+  --sage-surface-wash: rgba(32, 43, 36, 0.9);
+  --sage-surface-ink: #B6D3BE;
+
+  --cream-surface: #252722;
+  --cream-surface-wash: rgba(37, 39, 34, 0.9);
+  --cream-surface-ink: #DFDBD0;
+
+  --moss-surface: #1E2922;
+  --moss-surface-wash: rgba(30, 41, 34, 0.9);
+  --moss-surface-ink: #A3C6AD;
+
+  --stone-surface: #212623;
+  --stone-surface-wash: rgba(33, 38, 35, 0.9);
+  --stone-surface-ink: #C9D0CB;
+
+  --pastel-lavender: var(--sage-surface);
+  --pastel-lavender-wash: var(--sage-surface-wash);
+  --pastel-lavender-ink: var(--sage-surface-ink);
+  --pastel-mint: var(--moss-surface);
+  --pastel-mint-wash: var(--moss-surface-wash);
+  --pastel-mint-ink: var(--moss-surface-ink);
+  --pastel-sky: var(--stone-surface);
+  --pastel-sky-wash: var(--stone-surface-wash);
+  --pastel-sky-ink: var(--stone-surface-ink);
+  --pastel-blush: var(--cream-surface);
+  --pastel-blush-wash: var(--cream-surface-wash);
+  --pastel-blush-ink: var(--cream-surface-ink);
+
+  --border-hairline: rgba(242, 239, 231, 0.11);
+  --border-strong: rgba(242, 239, 231, 0.22);
+  --border-accent: rgba(142, 179, 152, 0.36);
+
+  --shadow-soft: 0 18px 42px -18px rgba(0, 0, 0, 0.72);
+  --shadow-hover: 0 28px 56px -18px rgba(0, 0, 0, 0.85);
+
+  --sage-beam-color: rgba(163, 196, 172, 0.78);
+  --sage-beam-glow: rgba(142, 179, 152, 0.28);
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
+  font-family: var(--font-ltr);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 240ms cubic-bezier(0.16, 1, 0.3, 1),
+    color 240ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+[dir="rtl"],
+.font-rtl {
+  font-family: var(--font-rtl);
+  letter-spacing: 0 !important;
+}
+
+[dir="ltr"],
+.font-ltr {
+  font-family: var(--font-ltr);
+}
+
+.font-serif-editorial {
+  font-family: var(--font-serif-accent);
+}
+
+.font-mono-tech {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+.scrollbar-none {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+
+/* Studio Surfaces & Cards */
+.studio-card {
+  background-color: var(--bg-surface);
+  border-color: var(--border-hairline);
+  box-shadow: var(--shadow-soft);
+  transition: transform 240ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 240ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 220ms ease;
+}
+
+.studio-card:hover {
+  box-shadow: var(--shadow-hover);
+  border-color: var(--border-accent);
+}
+
+.studio-btn {
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease,
+    opacity 180ms ease;
+}
+
+.studio-btn:hover {
+  transform: translateY(-1.5px);
+}
+
+.studio-btn:active {
+  transform: translateY(0);
+}
+
+*:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
+}
+
+/* ==========================================================================
+   SUBTLE SOFT SAGE MOVING LIGHT LINES (GPU-accelerated, zero neon)
+   ========================================================================== */
+@keyframes sageLineSweep {
+  0% {
+    transform: translateX(-110%);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.9;
+  }
+  80% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateX(260%);
+    opacity: 0;
+  }
+}
+
+@keyframes sageFrameTrace {
+  0% {
+    stroke-dashoffset: 1000;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes sageLineVertical {
+  0% {
+    transform: translateY(-110%);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.75;
+  }
+  80% {
+    opacity: 0.75;
+  }
+  100% {
+    transform: translateY(260%);
+    opacity: 0;
+  }
+}
+
+.sage-hairline-track {
+  position: relative;
+  overflow: hidden;
+  height: 1px;
+  background-color: var(--border-hairline);
+}
+
+.sage-hairline-beam {
+  position: absolute;
+  inset-block: 0;
+  left: 0;
+  width: 28%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--sage-beam-color) 50%,
+    transparent 100%
+  );
+  animation: sageLineSweep 7.5s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+  will-change: transform, opacity;
+}
+
+.sage-frame-stroke {
+  stroke-dasharray: 220 780;
+  animation: sageFrameTrace 11s linear infinite;
+  will-change: stroke-dashoffset;
+}
+
+/* ==========================================================================
+   BASLUNE LOGO EMBLEM ORBITAL MOTION SYSTEM
+   ========================================================================== */
+@keyframes blRotateCW {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes blRotateCCW {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+
+@keyframes blGyroDepth {
+  0%, 100% { transform: perspective(1000px) rotateX(8deg) rotateY(-6deg) translate3d(0, 0, 0); }
+  50% { transform: perspective(1000px) rotateX(-8deg) rotateY(4deg) translate3d(0, 0, 8px); }
+}
+
+@keyframes blCoreRadiance {
+  0%, 100% { opacity: 0.55; transform: scale(0.97); }
+  50% { opacity: 0.9; transform: scale(1.03); }
+}
+
+@keyframes blDashFlowOuter {
+  from { stroke-dashoffset: 0; }
+  to { stroke-dashoffset: -1018; }
+}
+
+@keyframes blDashFlowInner {
+  from { stroke-dashoffset: 0; }
+  to { stroke-dashoffset: 905; }
+}
+
+@keyframes blDashWave {
+  from { stroke-dashoffset: 0; }
+  to { stroke-dashoffset: -842; }
+}
+
+@keyframes blSegPulse {
+  0%, 100% { opacity: 0.25; }
+  50% { opacity: 0.9; }
+}
+
+.bl-ring-outer-cw {
+  transform-origin: 210px 210px;
+  animation: blRotateCW 34s linear infinite;
+  will-change: transform;
+}
+
+.bl-ring-mid-ccw {
+  transform-origin: 210px 210px;
+  animation: blRotateCCW 24s linear infinite;
+  will-change: transform;
+}
+
+.bl-ring-inner-cw {
+  transform-origin: 210px 210px;
+  animation: blRotateCW 16s linear infinite;
+  will-change: transform;
+}
+
+.bl-gyro-plane {
+  transform-origin: center;
+  animation: blGyroDepth 16s ease-in-out infinite;
+  will-change: transform;
+}
+
+.bl-core-radiance {
+  transform-origin: center;
+  animation: blCoreRadiance 9s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.bl-light-trace-outer {
+  animation: blDashFlowOuter 18s linear infinite;
+}
+
+.bl-light-trace-inner {
+  animation: blDashFlowInner 15s linear infinite;
+}
+
+.bl-light-wave {
+  animation: blDashWave 14s linear infinite;
+}
+
+.bl-particle-orbit-a {
+  transform-origin: 210px 210px;
+  animation: blRotateCW 22s linear infinite;
+}
+
+.bl-particle-orbit-b {
+  transform-origin: 210px 210px;
+  animation: blRotateCCW 26s linear infinite;
+}
+
+.bl-particle-orbit-c {
+  transform-origin: 210px 210px;
+  animation: blRotateCW 18s linear infinite;
+}
+
+.bl-segment-1 { animation: blSegPulse 6s ease-in-out 0s infinite; }
+.bl-segment-2 { animation: blSegPulse 6s ease-in-out 1.5s infinite; }
+.bl-segment-3 { animation: blSegPulse 6s ease-in-out 3s infinite; }
+.bl-segment-4 { animation: blSegPulse 6s ease-in-out 4.5s infinite; }
+
+.bl-gyro-ellipse {
+  transform-origin: center;
+  animation: blGyroDepth 18s ease-in-out reverse infinite;
+  will-change: transform;
+}
+
+@keyframes showcaseSoftReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.showcase-soft-enter {
+  animation: showcaseSoftReveal 650ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* ==========================================================================
+   ACCESSIBILITY: REDUCED MOTION
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
