@@ -12,6 +12,7 @@ import {
   MergedWorkLocalized,
 } from '../data/mergedWorkData';
 import { CASE_STUDY_ENRICHMENTS } from '../data/portfolioProfileData';
+import { withBase } from '../utils/assetPath';
 
 interface ProjectLightboxModalProps {
   project: MergedPortfolioProject | null;
@@ -206,7 +207,7 @@ export function ProjectLightboxModal({
               >
                 {!hasError ? (
                   <img
-                    src={activeSlide.src}
+                    src={withBase(activeSlide.src)}
                     alt={activeSlide.title}
                     referrerPolicy="no-referrer"
                     onError={() =>
@@ -346,7 +347,7 @@ export function ProjectLightboxModal({
                         }}
                       >
                         <img
-                          src={slide.src}
+                          src={withBase(slide.src)}
                           alt=""
                           referrerPolicy="no-referrer"
                           className="h-full w-full object-cover"

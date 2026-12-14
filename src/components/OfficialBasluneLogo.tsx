@@ -1,5 +1,8 @@
-export const OFFICIAL_BASLUNE_LOGO_SRC =
-  '/assets/aistudio/file_000000002a188210abd9eaf2f17ffeac_f89bd09b.jpg';
+import { withBase } from '../utils/assetPath';
+
+export const OFFICIAL_BASLUNE_LOGO_SRC = withBase(
+  '/assets/aistudio/file_000000002a188210abd9eaf2f17ffeac_f89bd09b.jpg'
+);
 
 export type LogoPlacement =
   | 'top-left'

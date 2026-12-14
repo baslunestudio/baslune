@@ -1,4 +1,5 @@
 import { SiteLanguage } from './siteContent';
+import { withBase } from '../utils/assetPath';
 
 export type WorkFilterKey =
   | 'all'
@@ -59,7 +60,7 @@ export interface MergedWorkLocalized {
   projects: MergedPortfolioProject[];
 }
 
-export const MERGED_WORK_DATA: Record<SiteLanguage, MergedWorkLocalized> = {
+const RAW_MERGED_WORK_DATA: Record<SiteLanguage, MergedWorkLocalized> = {
   ku: {
     filters: [
       { key: 'all', label: 'هەموو کارەکان' },
@@ -947,4 +948,24 @@ export const MERGED_WORK_DATA: Record<SiteLanguage, MergedWorkLocalized> = {
       },
     ],
   },
+};
+
+function resolveLocalizedWork(data: MergedWorkLocalized): MergedWorkLocalized {
+  return {
+    ...data,
+    projects: data.projects.map((project) => ({
+      ...project,
+      coverImage: withBase(project.coverImage),
+      gallery: project.gallery.map((slide) => ({
+        ...slide,
+        src: withBase(slide.src),
+      })),
+    })),
+  };
+}
+
+export const MERGED_WORK_DATA: Record<SiteLanguage, MergedWorkLocalized> = {
+  ku: resolveLocalizedWork(RAW_MERGED_WORK_DATA.ku),
+  en: resolveLocalizedWork(RAW_MERGED_WORK_DATA.en),
+  ar: resolveLocalizedWork(RAW_MERGED_WORK_DATA.ar),
 };

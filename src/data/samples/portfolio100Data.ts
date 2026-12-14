@@ -4,6 +4,7 @@ import {
   LogoPlacement,
   LogoSize,
 } from '../../components/OfficialBasluneLogo';
+import { withBase } from '../../utils/assetPath';
 
 import cosmeticsImg from '../../assets/images/sample_social_cosmetics_1796746103272.jpg';
 import restaurantImg from '../../assets/images/sample_social_restaurant_1796746102233.jpg';
@@ -131,6 +132,7 @@ function buildItems(
     const padded = String(number).padStart(2, '0');
     return {
       ...spec,
+      photoSrc: spec.photoSrc ? withBase(spec.photoSrc) : undefined,
       id: `${prefix.toLowerCase()}-${padded}`,
       code: `${prefix}-${padded}`,
       number,

@@ -12,6 +12,7 @@ import {
 } from '../data/portfolioProfileData';
 import realEstateCoverImage from '../assets/images/real_estate_showcase_1796743900586.jpg';
 import { ProjectLightboxModal } from './ProjectLightboxModal';
+import { withBase } from '../utils/assetPath';
 
 interface WorkSectionProps {
   copy: SiteContent['work'];
@@ -21,7 +22,7 @@ interface WorkSectionProps {
 
 type WorkProject = SiteContent['work']['projects'][number];
 
-const ELORIA_COVER_IMAGE = '/assets/aistudio/1796032925349_cafe2a72.jpg';
+const ELORIA_COVER_IMAGE = withBase('/assets/aistudio/1796032925349_cafe2a72.jpg');
 
 const WORK_SECTION_COPY: Record<
   SiteLanguage,
@@ -150,7 +151,7 @@ function MergedCardVisual({
     >
       {!failed ? (
         <img
-          src={src}
+          src={withBase(src)}
           alt={alt}
           loading="eager"
           decoding="async"

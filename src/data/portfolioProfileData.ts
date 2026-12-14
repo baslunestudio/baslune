@@ -1,5 +1,6 @@
 import { SiteLanguage } from './siteContent';
 import { MergedPortfolioProject } from './mergedWorkData';
+import { withBase } from '../utils/assetPath';
 
 export type ProjectClassification = 'completed' | 'concept' | 'experimental';
 
@@ -746,12 +747,12 @@ export const CASE_STUDY_ENRICHMENTS: Record<
 export function getPrimaryAsMergedProject(
   projectId: 'eloria' | 'real-estate',
   language: SiteLanguage,
-  realEstateCoverImage = '/assets/merged/realestate-live.jpg'
+  realEstateCoverImage = withBase('/assets/merged/realestate-live.jpg')
 ): MergedPortfolioProject {
   const isEloria = projectId === 'eloria';
   const coverImage = isEloria
-    ? '/assets/aistudio/1796032925349_cafe2a72.jpg'
-    : realEstateCoverImage;
+    ? withBase('/assets/aistudio/1796032925349_cafe2a72.jpg')
+    : withBase(realEstateCoverImage);
 
   if (language === 'ku') {
     return isEloria

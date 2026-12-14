@@ -3,6 +3,7 @@ import { ArrowUpRight } from 'lucide-react';
 import { SiteLanguage } from '../../data/siteContent';
 import { Portfolio100DesignItem } from '../../data/samples/portfolio100Data';
 import { LogoPlacement, OfficialBasluneLogo } from '../OfficialBasluneLogo';
+import { withBase } from '../../utils/assetPath';
 
 interface Portfolio100RendererProps {
   item: Portfolio100DesignItem;
@@ -33,7 +34,7 @@ function SafeArtworkPhoto({
 
   return (
     <img
-      src={src}
+      src={withBase(src)}
       alt={alt}
       loading="lazy"
       decoding="async"
