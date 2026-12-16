@@ -37,44 +37,30 @@ const WORK_SECTION_COPY: Record<
     kicker: 'پڕۆژە و کەیس ستەدییەکان',
     heading: 'پڕۆژە هەڵبژێردراوەکان',
     subtitle:
-      'جیاکردنەوەی ڕوون لە نێوان پڕۆژە تەواوکراوەکان، پڕۆژە کۆنسێپتەکان و دیزاینە تاقیکارییەکان — کلیک لە هەر پڕۆژەیەک بکە بۆ خوێندنەوەی کەیس ستەدیی تەواو.',
+      'جیاکردنەوەی ڕوون لە نێوان پڕۆژە تەواوکراوەکان، پڕۆژە کۆنسێپتەکان، کۆنسێپتە دیزاینەکانی AI-Assisted و دیزاینە تاقیکارییەکان — کلیک لە هەر پڕۆژەیەک بکە بۆ خوێندنەوەی کەیس ستەدیی ٥-بەشیی تەواو.',
     caseStudyCta: 'کەیس ستەدی',
   },
   en: {
     kicker: 'Selected Projects — Case Studies',
     heading: 'Selected Projects',
     subtitle:
-      'Production web platforms clearly distinguished from studio concepts and experimental studies — select any project to read its full case study.',
+      'Clearly categorized across Completed Projects, Concept Projects, AI-Assisted Design Concepts, and Experimental Designs — open any card to inspect its 5-part case study.',
     caseStudyCta: 'Case Study',
   },
   ar: {
     kicker: 'المشاريع المختارة — دراسات حالة',
     heading: 'المشاريع المختارة',
     subtitle:
-      'تمييز واضح بين المشاريع المكتملة والمفاهيم والتصاميم التجريبية — اضغط على أي مشروع لاستعراض دراسة الحالة الكاملة.',
+      'تمييز واضح بين المشاريع المكتملة والمفاهيم ومفاهيم التصميم بمساعدة AI والتصاميم التجريبية — اضغط على أي بطاقة لاستعراض دراسة الحالة الكاملة.',
     caseStudyCta: 'دراسة الحالة',
   },
 };
 
-const CLASSIFICATION_STYLES = {
-  completed: {
-    bg: 'var(--sage-surface)',
-    color: 'var(--sage-surface-ink)',
-    border: 'var(--border-accent)',
-    dot: 'var(--accent-primary)',
-  },
-  concept: {
-    bg: 'var(--cream-surface)',
-    color: 'var(--cream-surface-ink)',
-    border: 'var(--border-strong)',
-    dot: 'var(--ink-secondary)',
-  },
-  experimental: {
-    bg: 'var(--accent-coral-wash)',
-    color: 'var(--accent-coral)',
-    border: 'rgba(181, 77, 62, 0.35)',
-    dot: 'var(--accent-coral)',
-  },
+const CLASSIFICATION_TEXT_COLORS = {
+  completed: 'var(--accent-primary)',
+  concept: 'var(--ink-secondary)',
+  'ai-assisted': 'var(--pastel-lavender-ink)',
+  experimental: 'var(--accent-coral)',
 } as const;
 
 function ProjectShowcaseVisual({
@@ -324,25 +310,13 @@ export function WorkSection({
                     <div className="mt-4 px-1">
                       {(() => {
                         const clsKey = enrichment?.classification ?? 'concept';
-                        const clsStyle = CLASSIFICATION_STYLES[clsKey];
                         return (
-                          <span
-                            className="inline-flex max-w-full items-center gap-1.5 rounded-md border px-2 py-0.5 text-[11px] font-bold"
-                            style={{
-                              backgroundColor: clsStyle.bg,
-                              color: clsStyle.color,
-                              borderColor: clsStyle.border,
-                            }}
+                          <p
+                            className="truncate text-[11px] font-bold tracking-[0.02em]"
+                            style={{ color: CLASSIFICATION_TEXT_COLORS[clsKey] }}
                           >
-                            <span
-                              aria-hidden="true"
-                              className="h-1.5 w-1.5 shrink-0 rounded-full"
-                              style={{ backgroundColor: clsStyle.dot }}
-                            />
-                            <span className="truncate">
-                              {enrichment?.classificationLabel ?? project.statusLabel}
-                            </span>
-                          </span>
+                            {enrichment?.classificationLabel ?? project.statusLabel}
+                          </p>
                         );
                       })()}
 
@@ -426,25 +400,13 @@ export function WorkSection({
                   <div className="mt-4 px-1">
                     {(() => {
                       const clsKey = enrichment?.classification ?? 'concept';
-                      const clsStyle = CLASSIFICATION_STYLES[clsKey];
                       return (
-                        <span
-                          className="inline-flex max-w-full items-center gap-1.5 rounded-md border px-2 py-0.5 text-[11px] font-bold"
-                          style={{
-                            backgroundColor: clsStyle.bg,
-                            color: clsStyle.color,
-                            borderColor: clsStyle.border,
-                          }}
+                        <p
+                          className="truncate text-[11px] font-bold tracking-[0.02em]"
+                          style={{ color: CLASSIFICATION_TEXT_COLORS[clsKey] }}
                         >
-                          <span
-                            aria-hidden="true"
-                            className="h-1.5 w-1.5 shrink-0 rounded-full"
-                            style={{ backgroundColor: clsStyle.dot }}
-                          />
-                          <span className="truncate">
-                            {enrichment?.classificationLabel ?? item.statusLabel}
-                          </span>
-                        </span>
+                          {enrichment?.classificationLabel ?? item.statusLabel}
+                        </p>
                       );
                     })()}
 

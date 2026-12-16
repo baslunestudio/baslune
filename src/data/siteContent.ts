@@ -305,9 +305,9 @@ export const SITE_CONTENT: Record<SiteLanguage, SiteContent> = {
   ku: {
     dir: 'rtl',
     meta: {
-      title: 'BASLUNE — تەکنەلۆژیای داهاتوو، بە ئەندازیاریی زیرەک و دیزاینی ورد.',
+      title: 'عبدالباسط شوان کریم — دیزاینەری دیجیتاڵی و گەشەپێدەری وێب بە یارمەتیی AI · ستۆدیۆی BASLUNE',
       description:
-        'چارەسەری وێب، ئەپڵیکەیشنی مۆبایل، ئامرازی ژیری دەستکرد و سیستەمەکانی بەڕێوەبردنی کار بە کوالێتیی بەرز دروست دەکەین.',
+        'پۆرتفۆلیۆی کەسیی عبدالباسط شوان کریم — دیزاینەری دیجیتاڵی، گەشەپێدەری وێب بە یارمەتیی AI و دامەزرێنەری ستۆدیۆی BASLUNE.',
     },
     nav: {
       home: 'سەرەتا',
@@ -361,21 +361,21 @@ export const SITE_CONTENT: Record<SiteLanguage, SiteContent> = {
       ],
     },
     about: {
-      title: 'دەربارەی BASLUNE',
-      lead: 'BASLUNE براندێکی تەکنەلۆژیایە کە تەرکیز دەکاتە سەر دروستکردنی ئەزموونی دیجیتاڵی سەردەمیانە و چارەسەری تەکنەلۆژیی کرداری.',
-      body: 'بوارەکانی کارکردنمان گەشەپێدانی وێب، ئەپڵیکەیشنی مۆبایل، ژیری دەستکرد، ئۆتۆمەیشن و سیستەمەکانی کار دەگرێتەوە. بە دیدگای ئەوەی تەکنەلۆژیا ببێتە ئامرازێکی بەسوود، دەستڕاگەیشتوو و مانادار بۆ بازرگانی و خەڵک، کار لەسەر دیزاینی وردبینانە، چارەسەری کرداری و ئەزموونی دیجیتاڵی جێمتمانە دەکەین.',
+      title: 'ڕێبازی کار و ئەزموونی جێبەجێکردن',
+      lead: 'لە ژێر براندی BASLUNE Studioـدا، پڕۆژە دیجیتاڵییەکان لە ئاڕاستەکردنی هونەری و بڕیارەکانی دیزاینەوە تا جێبەجێکردن، تاقیکردنەوە و وردکردنەوەی بەردەوام بە یارمەتیی AI پەرەپێدەدەم.',
+      body: 'کارەکانم دیزاینی گرافیک و ناسنامە، سۆشیال میدیا، دیزاینی UI/UX و گەشەپێدانی وێب دەگرێتەوە — بە گرنگیدان بە ڕوونی، سێ زمانیی RTL/LTR و ئەنجامی تاقیکراوە لەسەر ئامێرەکان.',
       principles: [
         {
-          label: 'دیزاینی وردبینانە',
-          detail: 'ڕووکاری ڕوون و هاوسەنگ بۆ بەکارهێنانێکی سادە و ئاسان.',
+          label: 'ئاڕاستەکردن و بڕیاری دیزاین',
+          detail: 'ڕوونی لە پێکهاتە، هاوسەنگیی ڕەنگ و تایپۆگرافیی سێ زمانی.',
         },
         {
-          label: 'چارەسەری کرداری',
-          detail: 'ئەندازیاریی مەبەستدار بۆ پێداویستییە ڕاستەقینەکانی کار.',
+          label: 'ڕەوتی خێرا بە یارمەتیی AI',
+          detail: 'تێکەڵکردنی پڕۆتۆتایپینگی زیرەک لەگەڵ پشکنین و بڕیاری مرۆیی.',
         },
         {
-          label: 'ئەزموونی جێمتمانە',
-          detail: 'بەرهەمی دیجیتاڵی بەهێز و ئامادە بۆ بەردەوامی.',
+          label: 'جێبەجێکردن و تاقیکردنەوە',
+          detail: 'بنیاتنانی فرۆنت-ئێند، پشکنینی مۆبایل و وردکردنەوەی کۆتایی.',
         },
       ],
     },
@@ -873,9 +873,9 @@ export const SITE_CONTENT: Record<SiteLanguage, SiteContent> = {
   en: {
     dir: 'ltr',
     meta: {
-      title: 'BASLUNE — Future technology, shaped with precision engineering and quiet luxury.',
+      title: 'Abdulbasit Shwan Karem — Digital Designer & AI-Assisted Web Developer · BASLUNE Studio',
       description:
-        'We build modern web platforms, mobile applications, intelligent AI tools, and business management systems crafted to endure.',
+        'Personal portfolio of Abdulbasit Shwan Karem, Digital Designer & AI-Assisted Web Developer and Founder of BASLUNE Studio.',
     },
     nav: {
       home: 'Home',
@@ -929,21 +929,21 @@ export const SITE_CONTENT: Record<SiteLanguage, SiteContent> = {
       ],
     },
     about: {
-      title: 'About BASLUNE',
-      lead: 'BASLUNE is a technology brand focused on creating modern digital experiences and practical technology solutions.',
-      body: 'Its areas of focus include web development, mobile applications, artificial intelligence, automation, and business systems. Guided by a vision to make technology useful, accessible, and meaningful for businesses and people, BASLUNE unites thoughtful design, practical solutions, and reliable digital experiences.',
+      title: 'How I Build Digital Work',
+      lead: 'Through BASLUNE Studio, I develop digital projects end-to-end via creative direction, design decisions, AI-assisted workflows, implementation, testing, and refinement.',
+      body: 'My practice spans graphic design, social campaigns, UI/UX interfaces, and responsive frontend builds — prioritizing multilingual RTL/LTR clarity and tested cross-device reliability.',
       principles: [
         {
-          label: 'Thoughtful Design',
-          detail: 'Restrained, intentional interfaces built for human clarity.',
+          label: 'Creative Direction & Craft',
+          detail: 'Intentional typography, hierarchy, and visual restraint across media.',
         },
         {
-          label: 'Practical Solutions',
-          detail: 'Focused engineering shaped around real-world needs.',
+          label: 'AI-Assisted Workflows',
+          detail: 'Accelerated concept iteration paired with hands-on curation and QA.',
         },
         {
-          label: 'Reliable Experiences',
-          detail: 'Dependable digital products crafted to perform consistently.',
+          label: 'Tested Implementation',
+          detail: 'Responsive frontend code verified across mobile, tablet, and desktop.',
         },
       ],
     },
@@ -1441,9 +1441,9 @@ export const SITE_CONTENT: Record<SiteLanguage, SiteContent> = {
   ar: {
     dir: 'rtl',
     meta: {
-      title: 'BASLUNE — تكنولوجيا المستقبل، بهندسة ذكية وتصميم دقيق.',
+      title: 'عبدالباسط شوان كريم — مصمم رقمي ومطور ويب بمساعدة AI · استوديو BASLUNE',
       description:
-        'نطوّر منصات الويب وتطبيقات الجوال وأدوات الذكاء الاصطناعي وأنظمة إدارة الأعمال بجودة عالية واعتمادية مستدامة.',
+        'معرض الأعمال الشخصي لعبدالباسط شوان كريم — مصمم رقمي ومطور ويب بمساعدة الذكاء الاصطناعي ومؤسس استوديو BASLUNE.',
     },
     nav: {
       home: 'الرئيسية',
@@ -1497,21 +1497,21 @@ export const SITE_CONTENT: Record<SiteLanguage, SiteContent> = {
       ],
     },
     about: {
-      title: 'عن BASLUNE',
-      lead: 'BASLUNE علامة تقنية تركّز على ابتكار تجارب رقمية حديثة وحلول تكنولوجية عملية.',
-      body: 'تشمل مجالات تركيزها تطوير الويب وتطبيقات الجوال والذكاء الاصطناعي والأتمتة وأنظمة الأعمال. وانطلاقاً من رؤية تجعل التكنولوجيا مفيدة ومتاحة وذات معنى للأعمال والأفراد، تجمع BASLUNE بين التصميم المدروس والحلول العملية والتجارب الرقمية الموثوقة.',
+      title: 'منهجية التصميم والتنفيذ',
+      lead: 'من خلال علامة BASLUNE Studio، أطور المشاريع الرقمية عبر التوجيه الإبداعي والقرارات التصميمية وسير العمل المدعوم بالذكاء الاصطناعي والتنفيذ والاختبار والتحسين المستمر.',
+      body: 'يرتكز عملي على التصميم الجرافيكي والسوشيال ميديا وتجربة المستخدم UI/UX وتطوير الواجهات المتجاوبة — مع التزام تام بوضوح اللغات الثلاث (RTL/LTR) وجودة التجربة العملية.',
       principles: [
         {
-          label: 'تصميم مدروس',
-          detail: 'واجهات متزنة وواضحة تمنح سهولة في الاستخدام.',
+          label: 'التوجيه والقرار التصميمي',
+          detail: 'وضوح البنية والتسلسل البصري وتناسق الخطوط عبر اللغات الثلاث.',
         },
         {
-          label: 'حلول عملية',
-          detail: 'هندسة تقنية مركّزة تلبي احتياجات العمل الفعلية.',
+          label: 'سير عمل مدعوم بالذكاء الاصطناعي',
+          detail: 'تسريع استكشاف المفاهيم والنماذج الأولية مع الانتقاء والمراجعة الدقيقة.',
         },
         {
-          label: 'تجارب موثوقة',
-          detail: 'منتجات رقمية مستقرة مصممة لأداء مستدام.',
+          label: 'تنفيذ واختبار عملي',
+          detail: 'برمجة واجهات متجاوبة مختبرة على الهاتف والتابلت وسطح المكتب.',
         },
       ],
     },

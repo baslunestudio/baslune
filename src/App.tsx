@@ -17,6 +17,7 @@ import { AboutAndServicesSection } from './components/AboutAndServicesSection';
 import { SkillsSection } from './components/SkillsSection';
 import { WorkSection } from './components/WorkSection';
 import { PortfolioCollectionSection } from './components/PortfolioCollectionSection';
+import { OpportunitiesSection } from './components/OpportunitiesSection';
 import { ContactSection } from './components/ContactSection';
 import { AllSamplesPage, SamplesPageSectionTab } from './components/AllSamplesPage';
 import { CollectionFilterTab } from './components/samples/Portfolio100Gallery';
@@ -138,6 +139,7 @@ export default function App() {
       'work',
       'graphic-portfolio',
       'social-portfolio',
+      'opportunities',
       'contact',
     ];
     const observer = new IntersectionObserver(
@@ -340,7 +342,13 @@ export default function App() {
               }}
             />
 
-            {/* 8. Contact & Inquiry Form */}
+            {/* 8. Available for Opportunities */}
+            <OpportunitiesSection
+              language={language}
+              onContactClick={scrollToInquiryForm}
+            />
+
+            {/* 9. Contact & Inquiry Form */}
             <ContactSection
               copy={localized.contact}
               servicesCopy={localized.services}

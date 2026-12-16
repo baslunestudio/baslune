@@ -2,10 +2,19 @@ import { SiteLanguage } from './siteContent';
 import { MergedPortfolioProject } from './mergedWorkData';
 import { withBase } from '../utils/assetPath';
 
-export type ProjectClassification = 'completed' | 'concept' | 'experimental';
+export type ProjectClassification =
+  | 'completed'
+  | 'concept'
+  | 'ai-assisted'
+  | 'experimental';
 
 export interface SkillCategoryItem {
-  id: 'graphic-design' | 'social-media' | 'ui-ux-web' | 'tech-digital';
+  id:
+    | 'graphic-design'
+    | 'social-media'
+    | 'ui-ux'
+    | 'web-dev'
+    | 'ai-automation';
   index: string;
   title: string;
   items: string[];
@@ -21,171 +30,219 @@ export interface SkillsSectionCopy {
 export interface CaseStudyEnrichment {
   classification: ProjectClassification;
   classificationLabel: string;
-  overviewHeading: string;
-  overview: string;
   objectiveHeading: string;
   objective: string;
-  roleHeading: string;
-  roleAndContribution: string;
-  approachHeading: string;
-  designApproach: string;
+  creativeDirectionHeading: string;
+  creativeDirection: string;
+  workflowHeading: string;
+  workflow: string;
+  implementationHeading: string;
+  implementation: string;
+  finalResultHeading: string;
+  finalResult: string;
   toolsHeading: string;
   technologiesAndTools: string[];
 }
 
+export interface OpportunitiesCopy {
+  kicker: string;
+  title: string;
+  subtitle: string;
+  items: {
+    id: 'full-time' | 'freelance' | 'collaboration';
+    index: string;
+    title: string;
+    detail: string;
+  }[];
+  contactCta: string;
+}
+
 export const SKILLS_SECTION_COPY: Record<SiteLanguage, SkillsSectionCopy> = {
   ku: {
-    kicker: 'لێهاتوویی تەکنیکی و دیزاین',
-    title: 'شارەزایی و توانای جێبەجێکردن',
+    kicker: 'شارەزایی و توانای کارکردن',
+    title: 'لێهاتوویی تەکنیکی و دیزاین',
     subtitle:
-      'ئەو بەشە کردارییانەی دیزاین و گەشەپێدان کە پڕۆژەکان لە بیرۆکەوە دەگەیەننە بەرهەمی کۆتایی.',
+      'ئەو بوارە کردارییانەی دیزاین و گەشەپێدان کە پڕۆژەکان لە بیرۆکە و ئاڕاستەکردنی هونەرییەوە دەگەیەننە بەرهەمی تاقیکراوە.',
     categories: [
       {
         id: 'graphic-design',
         index: '01',
-        title: 'گرافیک و ناسنامەی بینراو',
+        title: 'دیزاینی گرافیک و ناسنامەی بینراو',
         items: [
-          'دیزاینی لۆگۆ، مۆنۆگرام و سیستەمی براند',
-          'دیزاینی پۆستەر و پاکێجینگ',
-          'ڕێکخستنی تایپۆگرافی و فۆنتی کوردی، عەرەبی و ئینگلیزی',
-          'ئامادەکردنی فایلی چاپ و بڵاوکردنەوە',
+          'ئاڕاستەکردنی لۆگۆ، مۆنۆگرام و سیستەمی ڕەنگی براند',
+          'ڕێکخستنی پۆستەر، چاپەمەنی و پاکێجینگ',
+          'هاوسەنگیی تایپۆگرافیی کوردی، عەرەبی و ئینگلیزی',
+          'ئامادەکردنی بۆردی ناسنامەی براند و ڕیزبەندیی بینراو',
         ],
       },
       {
         id: 'social-media',
         index: '02',
-        title: 'سۆشیال میدیا و ناوەڕۆکی بینراو',
+        title: 'دیزاینی سۆشیال میدیا',
         items: [
-          'پۆست و ستۆریی کەمپەینەکان',
-          'ڕێکخستنی گریدی فید و یەکخستنی ستایل',
-          'گێڕانەوەی بینراو بۆ بەرهەم و براند',
-          'هاوسەنگیی فۆرماتی مۆبایل لەسەر شاشە جیاوازەکان',
+          'پۆستی بانگەشەیی، ستۆری و کارۆسێلی چەند سلایدی',
+          'ڕێکخستنی گریدی ٩-خانەیی فید و یەکخستنی ستایل',
+          'ئاڕاستەکردنی بینراوی کەمپەین بۆ کلینیک، فاشن، تەکنەلۆژیا و خواردن',
+          'وردبینی لە خوێنراوەیی فۆنت و کۆنتراست لەسەر شاشەی مۆبایل',
         ],
       },
       {
-        id: 'ui-ux-web',
+        id: 'ui-ux',
         index: '03',
-        title: 'ڕووکار (UI/UX) و ئەندازیاریی فرۆنت-ئێند',
+        title: 'دیزاینی UI/UX',
         items: [
-          'نەخشەسازی ڕووکار و پێکهاتەی لاپەڕە (Wireframing)',
-          'دیزاینی ڕێسپۆنسیڤ بۆ RTL و LTR بە سێ زمان',
-          'گەشەپێدانی ڕووکار بە React و TypeScript و Tailwind CSS',
-          'وردبینی لە کۆنتراست، دەستڕاگەیشتن و جووڵەی هێمن',
+          'نەخشەسازی پێکهاتەی لاپەڕە (Wireframing) و ڕێڕەوی بەکارهێنەر',
+          'ڕووکاری ڕێسپۆنسیڤ بۆ دێسکتۆپ، تابلێت و مۆبایل',
+          'داڕشتنی سیستەمی سێ زمانی بە RTL و LTR (کوردی، عەرەبی، ئینگلیزی)',
+          'ڕێکخستنی سپەیسینگ، کۆنتراست و دەستڕاگەیشتنی بینراو',
         ],
       },
       {
-        id: 'tech-digital',
+        id: 'web-dev',
         index: '04',
-        title: 'تێکەڵکردنی تەکنەلۆژیا و بڵاوکردنەوە',
+        title: 'گەشەپێدانی وێب',
         items: [
-          'تێکەڵکردنی چاتبۆتی AI و ڕەوتی حجزکردن لەگەڵ واتسئەپ',
-          'ڕێکخستنی پێکهاتەی داتا، گەڕان و فلتەرکردن',
-          'پشکنینی گونجاوی لەسەر مۆبایل، تابلێت و دێسکتۆپ',
-          'بڵاوکردنەوە لەسەر Vercel، GitHub Pages و Cloudflare',
+          'جێبەجێکردنی فرۆنت-ئێند بە React، TypeScript و Tailwind CSS',
+          'HTML، CSS و JavaScriptـی ڕێک و پێکهاتەیی',
+          'دروستکردنی فلتەرکردن، گەڕان، سەبەتەی کڕین و فۆرمی چەند هەنگاوی',
+          'پشکنینی گونجاوی و بڵاوکردنەوە لەسەر Vercel، GitHub Pages و Cloudflare',
+        ],
+      },
+      {
+        id: 'ai-automation',
+        index: '05',
+        title: 'گەشەپێدان و ئۆتۆمەیشن بە یارمەتیی AI',
+        items: [
+          'بەرهەمهێنان و پەرەپێدانی کۆنسێپتی بینراو بە ڕەوتی AI-Assisted',
+          'داڕشتنی پڕۆمپت و دووبارە ڕێکخستنەوەی دیزاین و پڕۆتۆتایپی خێرا',
+          'تێکەڵکردنی چاتبۆتی پێشوازیی AI و ڕێڕەوی حجزکردنی واتسئەپ',
+          'تاقیکردنەوەی گشتی، دۆزینەوەی هەڵە و چاککردنەوەی بەردەوامی کۆد',
         ],
       },
     ],
   },
   en: {
-    kicker: 'Execution Craft',
+    kicker: 'Capabilities',
     title: 'Skills & Technical Depth',
     subtitle:
-      'The hands-on visual craft and frontend engineering practices used to take work from concept to live delivery.',
+      'Practical visual craft, UI/UX planning, and AI-assisted frontend execution used to move projects from direction to tested delivery.',
     categories: [
       {
         id: 'graphic-design',
         index: '01',
-        title: 'Brand & Print Craft',
+        title: 'Graphic Design & Visual Identity',
         items: [
-          'Logomarks, monograms, and visual identity systems',
-          'Posters, stationery, and packaging layout',
-          'Multilingual typography pairing (KU / AR / EN)',
-          'Print-ready artwork and clean visual hierarchy',
+          'Visual identity direction, monogram pairing, and color systems',
+          'Editorial poster, print composition, and packaging layouts',
+          'Trilingual typography pairing (Sorani Kurdish, Arabic, English)',
+          'Brand presentation boards, grids, and visual hierarchy',
         ],
       },
       {
         id: 'social-media',
         index: '02',
-        title: 'Social & Campaign Visuals',
+        title: 'Social Media Design',
         items: [
-          'Promotional posts and story templates',
-          'Cohesive 9-grid feed composition',
-          'Campaign visual direction across industries',
-          'Mobile-first visual readability',
+          'Campaign posts, vertical stories, and multi-slide carousels',
+          'Cohesive 9-grid feed composition and tone consistency',
+          'Industry-specific creative direction for retail, clinics, dining, and tech',
+          'Mobile-first typography scale and contrast balance',
         ],
       },
       {
-        id: 'ui-ux-web',
+        id: 'ui-ux',
         index: '03',
-        title: 'UI/UX & Frontend Engineering',
+        title: 'UI/UX Design',
         items: [
-          'Page architecture, user flows, and component design',
-          'Trilingual RTL / LTR responsive layouts',
-          'React, TypeScript, and Tailwind CSS implementation',
-          'Accessible contrast, spacing, and subtle motion polish',
+          'Page architecture, wireframing, and user journey structuring',
+          'Responsive interface layouts across desktop, tablet, and mobile',
+          'Trilingual RTL / LTR directional systems (Kurdish, Arabic, English)',
+          'Accessible contrast ratios, spacing rhythm, and clean interaction states',
         ],
       },
       {
-        id: 'tech-digital',
+        id: 'web-dev',
         index: '04',
-        title: 'Integration & Web Delivery',
+        title: 'Web Development',
         items: [
-          'AI receptionist workflows and WhatsApp booking handoffs',
-          'Structured catalog state, search, and filtering',
-          'Cross-device testing across mobile, tablet, and desktop',
-          'Production deployment on Vercel, GitHub Pages, and Cloudflare',
+          'Frontend development with React, TypeScript, and Tailwind CSS',
+          'Structured HTML, CSS, and JavaScript web builds',
+          'Interactive filtering, search, cart state, and multi-step forms',
+          'Cross-browser testing and deployment on Vercel, GitHub Pages, and Cloudflare',
+        ],
+      },
+      {
+        id: 'ai-automation',
+        index: '05',
+        title: 'AI-Assisted Development & Automation',
+        items: [
+          'AI-assisted visual concept generation, curation, and art direction',
+          'Prompt engineering, layout iteration, and rapid UI prototyping',
+          'AI receptionist chatbot integration and WhatsApp booking handoffs',
+          'End-to-end QA testing, bug fixing, and iterative code refinement',
         ],
       },
     ],
   },
   ar: {
-    kicker: 'مهارات التنفيذ',
-    title: 'الخبرات والتخصصات العملية',
+    kicker: 'المهارات والتخصصات',
+    title: 'الخبرات والقدرات العملية',
     subtitle:
-      'المهارات التصميمية والهندسية الدقيقة المستخدمة لتحويل الأفكار من مرحلة التخطيط إلى التنفيذ الفعلي.',
+      'مهارات التصميم الجرافيكي وتجربة المستخدم والتطوير بمساعدة الذكاء الاصطناعي لنقل المشاريع من التوجيه الإبداعي إلى الإطلاق المختبر.',
     categories: [
       {
         id: 'graphic-design',
         index: '01',
-        title: 'الهوية البصرية والمطبوعات',
+        title: 'التصميم الجرافيكي والهوية البصرية',
         items: [
-          'تصميم الشعارات والمونوغرام وأنظمة الهوية',
-          'تصميم الملصقات والقرطاسية والتغليف',
-          'تنسيق الخطوط بين الكوردية والعربية والإنجليزية',
-          'إعداد التصاميم الجاهزة للطباعة والنشر',
+          'التوجيه البصري للهوية وتنسيق المونوغرام وأنظمة الألوان',
+          'تكوين الملصقات التحريرية والمطبوعات والتغليف',
+          'تنسيق الخطوط ثلاثية اللغات (الكوردية والعربية والإنجليزية)',
+          'إعداد لوحات عرض العلامة والتوازن الطباعي',
         ],
       },
       {
         id: 'social-media',
         index: '02',
-        title: 'السوشيال ميديا والحملات',
+        title: 'تصميم السوشيال ميديا',
         items: [
-          'تصميم المنشورات وقوالب القصص الترويجية',
-          'تنسيق شبكة الحساب وتوحيد الطابع البصري',
-          'التوجيه الفني لمحتوى الحملات الرقمية',
-          'وضوح القراءة والتكوين على شاشات الهاتف',
+          'منشورات الحملات وقوالب القصص والكاروسيل متعدد الشرائح',
+          'تخطيط شبكة الحساب (9-Grid) وتوحيد الهوية البصرية',
+          'التوجيه الفني لمحتوى التجزئة والعيادات والضيافة والتقنية',
+          'ضبط وضوح القراءة والتباين على شاشات الهواتف',
         ],
       },
       {
-        id: 'ui-ux-web',
+        id: 'ui-ux',
         index: '03',
-        title: 'واجهات الاستخدام وهندسة الويب',
+        title: 'تصميم واجهات وتجربة المستخدم (UI/UX)',
         items: [
-          'تخطيط الصفحات ومسارات المستخدم وبناء المكونات',
-          'واجهات متجاوبة ثلاثية اللغات بدعم RTL وLTR',
-          'برمجة الواجهات باستخدام React وTypeScript وTailwind CSS',
-          'ضبط التباين وإمكانية الوصول والحركة المتزنة',
+          'هيكلة الصفحات وتخطيط التدفقات ومسارات المستخدم',
+          'واجهات متجاوبة عبر سطح المكتب والتابلت والهاتف',
+          'أنظمة تخطيط ثلاثية اللغات بدعم RTL وLTR',
+          'معايير التباين وإيقاع المسافات وحالات التفاعل الواضحة',
         ],
       },
       {
-        id: 'tech-digital',
+        id: 'web-dev',
         index: '04',
-        title: 'التكامل التقني والنشر',
+        title: 'تطوير الويب',
         items: [
-          'دمج مساعدات الاستقبال الذكية ومسارات الحجز عبر واتساب',
-          'هيكلة بيانات الكتالوج والبحث والتصفية الفورية',
-          'اختبار التوافق على الهاتف والتابلت وسطح المكتب',
-          'النشر عبر Vercel وGitHub Pages وCloudflare',
+          'تطوير الواجهات باستخدام React وTypeScript وTailwind CSS',
+          'بناء صفحات الويب باستخدام HTML وCSS وJavaScript',
+          'برمجة البحث والتصفية الفورية وسلة التسوق والنماذج متعددة الخطوات',
+          'اختبار التوافق والنشر عبر Vercel وGitHub Pages وCloudflare',
+        ],
+      },
+      {
+        id: 'ai-automation',
+        index: '05',
+        title: 'التطوير والأتمتة بمساعدة الذكاء الاصطناعي',
+        items: [
+          'توليد وتوجيه المفاهيم البصرية عبر مسارات عمل مدعومة بالذكاء الاصطناعي',
+          'صياغة التوجيهات والنماذج الأولية السريعة والمراجعة البصرية',
+          'دمج مساعد الاستقبال الذكي وأتمتة مسار الحجز عبر واتساب',
+          'الاختبار الشامل واكتشاف الأخطاء والتحسين البرمجي المستمر',
         ],
       },
     ],
@@ -199,547 +256,784 @@ export const CASE_STUDY_ENRICHMENTS: Record<
   ku: {
     eloria: {
       classification: 'concept',
-      classificationLabel: 'پڕۆژەی کۆنسێپت (Concept Project)',
-      overviewHeading: 'تێڕوانینی گشتی',
-      overview:
-        'ئەم کەیس ستەدییە جەخت دەکاتە سەر داڕشتنی فەزایەکی هێمن و لوکس بۆ فرۆشگایەکی چاودێری پێست، بە ڕیزبەندییەکی ڕوون بۆ نمایشکردنی فۆرمۆلاکان، تێپەڕبوون بە هەنگاوەکانی کڕین و گونجاوی لە نێوان زمانەکاندا.',
-      objectiveHeading: 'ئامانجی پڕۆژە',
+      classificationLabel: 'پڕۆژەی کۆنسێپت · Concept Project',
+      objectiveHeading: '١. ئامانجی پڕۆژە',
       objective:
         'پێشکەشکردنی نموونەیەکی کرداری بۆ فرۆشگایەکی دیجیتاڵی چاودێریی پێست کە گەڕانی بەرهەمەکان، سەبەتەی کڕین، پڕۆسەی پارەدان، گۆڕینی زمان و پانێڵی کارگێڕی لە یەک پلاتفۆرمدا کۆبکاتەوە.',
-      roleHeading: 'ڕۆڵ و بەشداریم',
-      roleAndContribution:
-        'هەموو قۆناغەکانی پڕۆژەکەم بە تەنیا جێبەجێ کردووە؛ لە داڕشتنی ناسنامەی کۆنسێپت و دیزاینی UI/UX تا نووسینی کۆدی فرۆنت-ئێند بە HTML/CSS/JS و بڵاوکردنەوەی دیمۆکە.',
-      approachHeading: 'ڕێبازی دیزاین و گەشەپێدان',
-      designApproach:
-        'پانتایی سپی و کۆنتراستی نەرمی فۆنتەکان لەگەڵ پێکهاتەیەکی ڕێسپۆنسیڤ و بەڕێوەبردنی کڕین و فرەزمانی لە فرۆنت-ئێنددا بە بێ قەرەباڵغیی بینراو.',
-      toolsHeading: 'تەکنەلۆژیا و ئامرازەکان',
-      technologiesAndTools: ['Web UI/UX Design', 'HTML / CSS / JS', 'Multilingual Interface', 'Responsive Layout'],
+      creativeDirectionHeading: '٢. ئاڕاستەی داهێنان و بڕیارەکانم',
+      creativeDirection:
+        'پەیرەوکردنی فەزایەکی هێمن بە پانتایی سپیی زۆر، تۆنی گەرمی عاجی و کۆنتراستی نەرمی فۆنتەکان، بە جۆرێک کە بەرهەمەکان لەپێشەوەی ڕووکارەکە بن و بڕیارە بینراوەکان دووربن لە قەرەباڵغی.',
+      workflowHeading: '٣. ئامراز و ڕەوتی کارکردنی AI-Assisted',
+      workflow:
+        'بەکارهێنانی ڕەوتی AI-Assisted بۆ خێراکردنی پڕۆتۆتایپی پێکهاتەی ڕووکار و ڕێکخستنی دەقە فرەزمانەکان، لەگەڵ نووسینی پێکهاتەی وێب بە HTML، CSS و JavaScript.',
+      implementationHeading: '٤. جێبەجێکردن و چاکسازییەکان',
+      implementation:
+        'بونیادنانی ڕووکاری فرۆنت-ئێند بۆ گەڕان بەدوای کاڵاکان، سەبەتەی کڕینی دینامیکی و پەڕەی نموونەیی کارگێڕی، پاشان تاقیکردنەوە و باشترکردنی خێرایی و گونجاویی مۆبایل پێش بڵاوکردنەوە.',
+      finalResultHeading: '٥. ئەنجامی کۆتایی',
+      finalResult:
+        'دیمۆیەکی کارای کۆنسێپت لەسەر Cloudflare Workers کە ئەزموونێکی تەواوی بازرگانی ئەلیکترۆنی بە فرەزمانی و ڕووکاری کارگێڕی نیشان دەدات (فرۆشگای بازرگانیی ڕاستەقینە نییە).',
+      toolsHeading: 'تەکنەلۆژیا و ڕەوتی کار',
+      technologiesAndTools: [
+        'UI/UX Direction',
+        'HTML / CSS / JavaScript',
+        'AI-Assisted Prototyping',
+        'Cloudflare Workers',
+      ],
     },
     'real-estate': {
       classification: 'completed',
-      classificationLabel: 'پڕۆژەی تەواوکراو (Completed Project)',
-      overviewHeading: 'تێڕوانینی گشتی',
-      overview:
-        'پلاتفۆرمێکی ڕاستەوخۆ و بڵاوکراوە لەسەر GitHub Pages کە جەخت لە ڕێکخستنی گەڕانی موڵکەکان، دابەشکردنی زانیاریی تەلارسازی و کارکردنی خێرا لەسەر مۆبایل و دێسکتۆپ دەکاتەوە.',
-      objectiveHeading: 'ئامانجی پڕۆژە',
+      classificationLabel: 'پڕۆژەی تەواوکراو · Completed Project',
+      objectiveHeading: '١. ئامانجی پڕۆژە',
       objective:
-        'دروستکردنی وێبسایتێکی ڕوون و خێرا بۆ ئەوەی کڕیارانی موڵک بتوانن وێنە و زانیاریی خانووبەرەکان بە سادەیی لەسەر مۆبایل و دێسکتۆپ بگەڕێنن.',
-      roleHeading: 'ڕۆڵ و بەشداریم',
-      roleAndContribution:
-        'دیزاینکردنی تەواوی ڕووکار، نووسینی کۆدی فرۆنت-ئێند، ڕێکخستنی لیست و بەشەکانی موڵک و تاقیکردنەوەی گونجاوی لەسەر ئامێرە جیاوازەکان.',
-      approachHeading: 'ڕێبازی دیزاین و گەشەپێدان',
-      designApproach:
-        'تەرکیز لەسەر وێنەی تەلارسازی و ڕوونیی زانیاریی موڵک، بە کۆدێکی سادە و خێرا کە بە بێ بارگرانی لەسەر هەموو شاشەکان کاربکات.',
-      toolsHeading: 'تەکنەلۆژیا و ئامرازەکان',
-      technologiesAndTools: ['Responsive Web Design', 'Custom UI Architecture', 'Frontend Web Development'],
+        'دروستکردنی وێبسایتێکی سووک، ڕوون و خێرا بۆ پیشاندانی موڵکەکان بە جۆرێک کە سەردانیکەران بتوانن بە ئاسانی وێنە و زانیاریی خانووبەرەکان لەسەر مۆبایل و دێسکتۆپ ببینن.',
+      creativeDirectionHeading: '٢. ئاڕاستەی داهێنان و بڕیارەکانم',
+      creativeDirection:
+        'تەرکیزکردنە سەر وێنە تەلارسازییەکان و ڕێکخستنی تایبەتمەندییەکانی موڵک لە قاڵبێکی ڕوون و بێ ئاڵۆزیدا، بە دابەشکردنێکی هاوسەنگی بەشەکان بۆ خوێندنەوەی خێرا.',
+      workflowHeading: '٣. ئامراز و ڕەوتی کارکردنی AI-Assisted',
+      workflow:
+        'تێکەڵکردنی بڕیارەکانی دیزاین و نەخشەسازیی تایبەت لەگەڵ ڕەوتی گەشەپێدانی AI-Assisted بۆ نووسین و ڕێکخستنی کۆدی سێمانتیکی HTML/CSS/JS.',
+      implementationHeading: '٤. جێبەجێکردن و چاکسازییەکان',
+      implementation:
+        'داڕشتنی گریدی ڕێسپۆنسیڤ، پشکنینی وێنەکان و لێکدانەوەی گونجاویی ڕووکار لەسەر قەبارەی شاشە جیاوازەکان و چاککردنی وردەکارییەکانی ناڤیگەیشن.',
+      finalResultHeading: '٥. ئەنجامی کۆتایی',
+      finalResult:
+        'وێبسایتێکی تەواوکراو و چالاک کە لەسەر GitHub Pages بڵاوکراوەتەوە و موڵکەکان بە شێوەیەکی خێرا و گونجاو لەسەر هەموو ئامێرەکان پێشکەش دەکات.',
+      toolsHeading: 'تەکنەلۆژیا و ڕەوتی کار',
+      technologiesAndTools: [
+        'Responsive Web Design',
+        'HTML / CSS / JavaScript',
+        'AI-Assisted Workflow',
+        'GitHub Pages',
+      ],
     },
     'baslune-commerce': {
       classification: 'completed',
-      classificationLabel: 'پڕۆژەی تەواوکراو (Completed Project)',
-      overviewHeading: 'تێڕوانینی گشتی',
-      overview:
-        'کەتەلۆگ و سیستمێکی فرۆشگای ئۆنلاین کە کاڵاکانی جلوبەرگ، ئامێری تەکنەلۆژی، کەلوپەلی ماڵەوە و جوانکاری لە پێکهاتەیەکی یەکگرتوودا ڕێکدەخات لەگەڵ گەڕان، فلتەر و سەبەتەی کڕین.',
-      objectiveHeading: 'ئامانجی پڕۆژە',
+      classificationLabel: 'پڕۆژەی تەواوکراو · Completed Project',
+      objectiveHeading: '١. ئامانجی پڕۆژە',
       objective:
-        'بونیادنانی ئەزموونێکی بازرگانی ئەلیکترۆنی سێ زمانی کە بەکارهێنەر بتوانێت بە خێرایی بەرهەمەکان فلتەر بکات، بگەڕێت و سەبەتەی کڕین بە ڕوونی بەڕێوەببات.',
-      roleHeading: 'ڕۆڵ و بەشداریم',
-      roleAndContribution:
-        'داڕشتنی ئەندازیاریی UI/UX، گەشەپێدانی تەواوی فرۆنت-ئێند بە React و TypeScript، و دروستکردنی پشتگیری سێ زمانی (KU / AR / EN) بە RTL و LTR.',
-      approachHeading: 'ڕێبازی دیزاین و گەشەپێدان',
-      designApproach:
-        'دیزاینی پاک بۆ کارتی بەرهەمەکان لەگەڵ پێکهاتەی کۆدی مۆدیولار لە React و Tailwind CSS بۆ فلتەرکردنی خێرا و گۆڕینی دەستبەجێی ئاراستەی زمانەکان.',
-      toolsHeading: 'تەکنەلۆژیا و ئامرازەکان',
-      technologiesAndTools: ['React', 'TypeScript', 'Tailwind CSS', 'RTL / LTR Localization'],
+        'بونیادنانی پلاتفۆرمێکی بازرگانی ئەلیکترۆنی سێ زمانی کە کڕیار بتوانێت لە یەک کاتدا بە کوردی، عەرەبی یان ئینگلیزی بەرهەمەکان فلتەر بکات، بگەڕێت و سەبەتە بەکاربهێنێت.',
+      creativeDirectionHeading: '٢. ئاڕاستەی داهێنان و بڕیارەکانم',
+      creativeDirection:
+        'دیزاینکردنی کارتی بەرهەمەکان بە ستایلێکی هێمن و پاک لە پۆلەکانی جلوبەرگ، تەکنەلۆژیا، ناوماڵ و چاودێری پێست، بە هاوتایی تەواو لە نێوان ئاراستەی RTL و LTR.',
+      workflowHeading: '٣. ئامراز و ڕەوتی کارکردنی AI-Assisted',
+      workflow:
+        'پەرەپێدان بە React، TypeScript و Tailwind CSS بە هاوکاریی ڕەوتی AI-Assisted بۆ ڕێکخستنی پێکهاتەی مۆدیولار، کۆدکردنی فلتەرەکان و هاوئاهەنگیکردنی تەرجومەی سێ زمانەکان.',
+      implementationHeading: '٤. جێبەجێکردن و چاکسازییەکان',
+      implementation:
+        'پشکنینی گۆڕینی دەستبەجێی زمان و ئاراستەی پەڕە، ڕێکخستنی حاڵەتی سەبەتەی کڕین و تاقیکردنەوەی گەڕانی فەوری لەسەر شاشەی مۆبایل و دێسکتۆپ.',
+      finalResultHeading: '٥. ئەنجامی کۆتایی',
+      finalResult:
+        'فرۆشگایەکی وێبی کارا و بڵاوکراوە لەسەر Vercel کە بە سێ زمان کاردەکات و پرۆسەی گەڕان و هەڵبژاردنی بەرهەمەکان بە خێرایی جێبەجێ دەکات.',
+      toolsHeading: 'تەکنەلۆژیا و ڕەوتی کار',
+      technologiesAndTools: [
+        'React & TypeScript',
+        'Tailwind CSS',
+        'RTL / LTR Localization',
+        'AI-Assisted Coding & QA',
+        'Vercel',
+      ],
     },
     'baslune-real-estate-platform': {
       classification: 'completed',
-      classificationLabel: 'پڕۆژەی تەواوکراو (Completed Project)',
-      overviewHeading: 'تێڕوانینی گشتی',
-      overview:
-        'سیستمێکی نمایشکردنی خانووبەرە کە ١٠ تابلۆی تەلارسازی بۆ ڤێلا و شوقەکان بە پشتگیریی سێ زمانی (کوردی، عەرەبی، ئینگلیزی) و پێکهاتەیەکی مۆدێرن پێشکەش دەکات.',
-      objectiveHeading: 'ئامانجی پڕۆژە',
+      classificationLabel: 'پڕۆژەی تەواوکراو · Completed Project',
+      objectiveHeading: '١. ئامانجی پڕۆژە',
       objective:
-        'خستنەڕووی پڕۆژە نیشتەجێبوون و ڤێلاکانی هەولێر لە فۆرماتێکی بینراوی ڕێکدا کە لە نێوان گالێری و زانیاریی موڵکەکاندا هاوسەنگی بپارێزێت.',
-      roleHeading: 'ڕۆڵ و بەشداریم',
-      roleAndContribution:
-        'ئاراستەکردنی بینراو، دیزاینی ڕووکار، ڕێکخستنی گالێری ١٠ وێنەیی موڵکەکان و گەشەپێدانی پلاتفۆرمی وێب بە React و TypeScript.',
-      approachHeading: 'ڕێبازی دیزاین و گەشەپێدان',
-      designApproach:
-        'پێدانی پانتایی سەرەکی بە وێنەی تەلارسازی لەگەڵ پێکهاتەی React و Tailwind CSS کە خوێندنەوەی سێ زمانەکان لەسەر مۆبایل و دێسکتۆپ بە ڕێکوپێکی بپارێزێت.',
-      toolsHeading: 'تەکنەلۆژیا و ئامرازەکان',
-      technologiesAndTools: ['React', 'TypeScript', 'Tailwind CSS', 'Trilingual UI System'],
+        'خستنەڕووی پڕۆژە نیشتەجێبوون، تاوەر و ڤێلاکان لە فۆرماتێکی تەلارسازیی ڕێکدا کە لە نێوان گالێریی بینراو و زانیاریی موڵکەکاندا بە سێ زمان هاوسەنگی بپارێزێت.',
+      creativeDirectionHeading: '٢. ئاڕاستەی داهێنان و بڕیارەکانم',
+      creativeDirection:
+        'دانانی وێنە تەلارسازییەکان وەک توخمی سەرەکیی بینراو و پاراستنی ڕیزبەندییەکی هێمن بۆ تایبەتمەندییەکانی موڵک، بە جۆرێک کە فۆنتی کوردی و عەرەبی و ئینگلیزی تێکەڵنەبن.',
+      workflowHeading: '٣. ئامراز و ڕەوتی کارکردنی AI-Assisted',
+      workflow:
+        'بەکارهێنانی React و TypeScript و Tailwind CSS لەگەڵ ڕەوتی AI-Assisted بۆ ڕێکخستنی داتای ١٠ تابلۆی تەلارسازی و گونجاندنی پێکهاتەی کارگێڕی و فرەزمانی.',
+      implementationHeading: '٤. جێبەجێکردن و چاکسازییەکان',
+      implementation:
+        'دروستکردنی گالێری پڕۆژە، تاقیکردنەوەی خێرایی باربوونی وێنەکان و پشکنینی لەدەستنەدانی ڕێکخستنی گرید لە نێوان مۆبایل و شاشەی گەورەدا.',
+      finalResultHeading: '٥. ئەنجامی کۆتایی',
+      finalResult:
+        'پلاتفۆرمێکی وێبی چالاک و بڵاوکراوە لەسەر Vercel کە بە سێ زمان پۆرتفۆلیۆیەکی تەلارسازیی تەواو بۆ خانووبەرە نمایش دەکات.',
+      toolsHeading: 'تەکنەلۆژیا و ڕەوتی کار',
+      technologiesAndTools: [
+        'React & TypeScript',
+        'Tailwind CSS',
+        'Trilingual RTL / LTR UI',
+        'AI-Assisted Workflow',
+        'Vercel',
+      ],
     },
     'baslune-clinicu': {
       classification: 'completed',
-      classificationLabel: 'پڕۆژەی تەواوکراو (Completed Project)',
-      overviewHeading: 'تێڕوانینی گشتی',
-      overview:
-        'کەیس ستەدییەکی تایبەت بە کلینیکی پزیشکی و جوانکاری لە هەولێر کە ئەزموونی پێشوازی، پێشانگای ئەنجامە کلینیکییەکان و حجزکردن لە یەک پلاتفۆرمی پارێزراودا یەکدەخات.',
-      objectiveHeading: 'ئامانجی پڕۆژە',
+      classificationLabel: 'پڕۆژەی تەواوکراو · Completed Project',
+      objectiveHeading: '١. ئامانجی پڕۆژە',
       objective:
-        'ئاسانکردنی پەیوەندی نێوان نەخۆش و کلینیک لە ڕێگەی پیشاندانی ڕوونی ئەنجامەکان، پڕۆسەی ٤ هەنگاوی حجزکردن بە واتسئەپ و وەڵامدانەوەی بەردەوام بە سێ زمان.',
-      roleHeading: 'ڕۆڵ و بەشداریم',
-      roleAndContribution:
-        'دیزاینی UI/UX، گەشەپێدانی پلاتفۆرمەکە بە React و TypeScript، بنیاتنانی ڕەوتی حجزکردن و پێشانگای پێش و پاش، و تێکەڵکردنی پێشوازیکاری زیرەکی AI.',
-      approachHeading: 'ڕێبازی دیزاین و گەشەپێدان',
-      designApproach:
-        'هەستێکی ئارام و پڕمتمانەی پزیشکی لەگەڵ دابەشکردنی حجزکردن بۆ ٤ هەنگاوی سادە لە React و گونجاندنی تەواوی RTL و LTR لەسەر Vercel.',
-      toolsHeading: 'تەکنەلۆژیا و ئامرازەکان',
-      technologiesAndTools: ['React', 'TypeScript', 'AI Receptionist Integration', 'Vercel Deployment'],
+        'ئاسانکردنی پەیوەندی نێوان نەخۆش و کلینیک لە ڕێگەی پیشاندانی ڕوونی ئەنجامە کلینیکییەکان، ڕێڕەوی ٤ هەنگاوی حجزکردن بە واتسئەپ و پێشوازیی بەردەوام بە سێ زمان.',
+      creativeDirectionHeading: '٢. ئاڕاستەی داهێنان و بڕیارەکانم',
+      creativeDirection:
+        'دروستکردنی هەستێکی پزیشکیی ئارام و جێمتمانە لە ڕێگەی ڕەنگی مەڕمەڕ و سەوزی هێمن، ڕوونیی کارتی بەراوردی پێش و پاش، و سادەکردنی هەنگاوەکانی حجزکردن.',
+      workflowHeading: '٣. ئامراز و ڕەوتی کارکردنی AI-Assisted',
+      workflow:
+        'بونیادنانی سیستەمەکە بە React و TypeScript و Tailwind CSS لەگەڵ ڕەوتی AI-Assisted بۆ دیزاینی لۆژیکی ٤ هەنگاوی حجزکردن و تێکەڵکردنی چاتبۆتی پێشوازیکاری AI.',
+      implementationHeading: '٤. جێبەجێکردن و چاکسازییەکان',
+      implementation:
+        'دروستکردنی پێشانگای پێش و پاش، پشکنینی ڕێڕەوی ناردنی زانیاریی حجز بۆ واتسئەپ، و تاقیکردنەوەی وەڵامدانەوەی چاتبۆت و هاوسەنگیی سێ زمانی لەسەر ئامێرەکان.',
+      finalResultHeading: '٥. ئەنجامی کۆتایی',
+      finalResult:
+        'پلاتفۆرمێکی کلینیکی بڵاوکراوە لەسەر Vercel کە حجزکردنی کات، پێشوازیی ٢٤/٧ بە AI و نمایشی ئەنجامەکان لە یەک ئەزمووندا یەکدەخات.',
+      toolsHeading: 'تەکنەلۆژیا و ڕەوتی کار',
+      technologiesAndTools: [
+        'React & TypeScript',
+        'AI Receptionist Integration',
+        '4-Step WhatsApp Flow',
+        'AI-Assisted Engineering',
+        'Vercel',
+      ],
     },
     'baslune-specialty-coffee': {
-      classification: 'concept',
-      classificationLabel: 'پڕۆژەی کۆنسێپت (Concept Project)',
-      overviewHeading: 'تێڕوانینی گشتی',
-      overview:
-        'کۆنسێپتێکی تەواوی براندسازی و وێبسایت بۆ براندێکی قاوەی تایبەت کە ناسنامەی بینراو، پاکێجینگ و ڕووکاری وێب دەگرێتەوە.',
-      objectiveHeading: 'ئامانجی پڕۆژە',
+      classification: 'ai-assisted',
+      classificationLabel: 'کۆنسێپتی دیزاینی AI-Assisted · AI-Assisted Design Concept',
+      objectiveHeading: '١. ئامانجی پڕۆژە',
       objective:
-        'پیشاندانی چۆنیەتی یەکخستنی ناسنامەی براندی چاپکراو (کیسە، کوپ و مێنۆ) لەگەڵ ئەزموونی وێبسایتێکی هاوچەرخ لە یەک پڕۆژەی دیمۆدا.',
-      roleHeading: 'ڕۆڵ و بەشداریم',
-      roleAndContribution:
-        'ئاراستەکردنی هونەری، دیزاینی لۆگۆ و مۆنۆگرام، دروستکردنی ١٠ تابلۆی پاکێجینگ و مێنۆ، و داڕشتنی ڕووکاری دیمۆی وێبسایتەکە.',
-      approachHeading: 'ڕێبازی دیزاین و گەشەپێدان',
-      designApproach:
-        'هاوسەنگیی نێوان ڕەنگە گەرمەکانی قاوە و عاجی لەگەڵ فۆنتی سێریفی ڕەسەن و گریدی ڕێکوپێکی بینراو لە تابلۆ چاپکراو و دیجیتاڵەکاندا.',
-      toolsHeading: 'تەکنەلۆژیا و ئامرازەکان',
-      technologiesAndTools: ['Brand Identity System', 'Packaging Direction', 'Editorial Print Layout', 'Web Concept'],
+        'نیشاندانی چۆنیەتی گواستنەوەی یەک ناسنامەی براندی قاوەی تایبەت لە پاکێجینگ و کوپ و مێنۆی چاپکراوەوە بۆ ناو ئەزموونی وێبسایتێکی هاوچەرخ.',
+      creativeDirectionHeading: '٢. ئاڕاستەی داهێنان و بڕیارەکانم',
+      creativeDirection:
+        'دیاریکردنی تۆنی ڕەنگە گەرمەکانی ئێسپرێسۆ و عاجی و زێڕینی شامپاین، دانانی لۆگۆ و هیلالی BASLUNE، و بڕیاردان لەسەر فەزای ناوەوە و شێوازی پیشاندانی پاکێجەکان.',
+      workflowHeading: '٣. ئامراز و ڕەوتی کارکردنی AI-Assisted',
+      workflow:
+        'بەرهەمهێنانی ١٠ تابلۆی پاکێجینگ و مێنۆ و ناوەوەی کافێ بە ڕەوتی ئاڕاستەکراوی AI-Assisted، هاوشانی پەرەپێدانی کۆنسێپتی ڕووکاری وێبسایتەکە و هەڵبژاردنی وردی تابلۆکان.',
+      implementationHeading: '٤. جێبەجێکردن و چاکسازییەکان',
+      implementation:
+        'هەڵبژاردن و پاکسازیکردنی ١٠ تابلۆ یەکگرتووەکە لە نێوان جۆرە جیاوازەکانی پاکێج، کوپی سیرامیک و گڵاسی سارد تا یەکیەتیی براند و ڕەنگ لە هەموو تابلۆکاندا بپارێزرێت.',
+      finalResultHeading: '٥. ئەنجامی کۆتایی',
+      finalResult:
+        'کەیس ستەدییەکی ١٠-تابلۆیی یەکگرتووی براند و وێب بۆ کۆنسێپتی قاوەی تایبەت (پڕۆژەی کۆنسێپت و دیمۆیە، نەک کاری کڕیار).',
+      toolsHeading: 'ئامراز و ڕەوتی کار',
+      technologiesAndTools: [
+        'Art Direction & Curation',
+        'AI-Assisted Visual Concepting',
+        'Packaging & Menu Layout',
+        'Web Concept Showcase',
+      ],
     },
     'brand-identity-concept': {
-      classification: 'concept',
-      classificationLabel: 'پڕۆژەی کۆنسێپت (Concept Project)',
-      overviewHeading: 'تێڕوانینی گشتی',
-      overview:
-        'کۆمەڵە کۆنسێپتێکی یەکگرتوو بۆ لۆگۆ، مۆنۆگرام، ستەیشنەری و سیستەمی ناسنامەی بینراوی براندەکان.',
-      objectiveHeading: 'ئامانجی پڕۆژە',
+      classification: 'ai-assisted',
+      classificationLabel: 'کۆنسێپتی دیزاینی AI-Assisted · AI-Assisted Design Concept',
+      objectiveHeading: '١. ئامانجی پڕۆژە',
       objective:
-        'نیشاندانی ئەوەی چۆن یاساکانی ناسنامەی بینراو لە کارتی بازرگانی و مۆرەوە تا پاکێجینگ بە یەک هاوسەنگی کار دەکەن.',
-      roleHeading: 'ڕۆڵ و بەشداریم',
-      roleAndContribution:
-        'دیزاینی مۆنۆگرام و مۆری بازنەیی، دیاریکردنی کۆدی ڕەنگ و فۆنت و ڕێکخستنی نموونەکانی چاپەمەنی.',
-      approachHeading: 'ڕێبازی دیزاین و گەشەپێدان',
-      designApproach:
-        'سادەیی ئەندازەیی، پاراستنی پانتایی دەوروبەری لۆگۆ و هاوسەنگیی تایپۆگرافی لە قەبارە جیاوازەکانی چاپ و شاشەدا.',
-      toolsHeading: 'تەکنەلۆژیا و ئامرازەکان',
-      technologiesAndTools: ['Logo & Monogram Systems', 'Typography Guidelines', 'Print Stationery Direction'],
+        'نیشاندانی ئەوەی چۆن یاساکانی ناسنامەی بینراو لە لۆگۆ و مۆری بازنەییەوە تا کارتی بازرگانی و پاکێجینگ بە یەک هاوسەنگی دەبەسترێنەوە.',
+      creativeDirectionHeading: '٢. ئاڕاستەی داهێنان و بڕیارەکانم',
+      creativeDirection:
+        'بڕیاردان لەسەر ئەندازەی مۆنۆگرام، کۆدی ڕەنگی سەرەکی و جیاکردنەوەی جۆری کاغەز و بەرگی مۆرەکان بۆ ئەوەی هەموو پارچەکان یەک دەنگی بینراویان هەبێت.',
+      workflowHeading: '٣. ئامراز و ڕەوتی کارکردنی AI-Assisted',
+      workflow:
+        'بەکارهێنانی ڕەوتی AI-Assisted بۆ تاقیکردنەوەی بەکارهێنانی ستەیشنەری و مۆکئەپی پاکێجینگ لە ژێر ئاڕاستەکردن و هەڵبژاردنی وردی دیزایندا.',
+      implementationHeading: '٤. جێبەجێکردن و چاکسازییەکان',
+      implementation:
+        'ڕێکخستنی تابلۆی پێشکەشکردنی ناسنامە، پشکنینی ڕوونیی لۆگۆ لە قەبارەی بچووکدا و پەیوەستکردنی کۆدی ڕەنگ بە تایپۆگرافییەوە.',
+      finalResultHeading: '٥. ئەنجامی کۆتایی',
+      finalResult:
+        'تابلۆیەکی کۆنسێپتی ڕێکخراو بۆ ناسنامەی براند کە چوارچێوەیەکی ڕوون بۆ بونیادنانی براند دەخاتە ڕوو.',
+      toolsHeading: 'ئامراز و ڕەوتی کار',
+      technologiesAndTools: [
+        'Visual Identity Direction',
+        'AI-Assisted Concept Boards',
+        'Typography & Color Systems',
+      ],
     },
     'graphic-design-concept': {
       classification: 'experimental',
-      classificationLabel: 'دیزاینی تاقیکاری (Experimental Design)',
-      overviewHeading: 'تێڕوانینی گشتی',
-      overview:
-        'کۆمەڵێک تابلۆ و پۆستەری گرافیکی کە کار لەسەر پەیوەندی نێوان شێوەی ئەندازەیی، پانتایی سپی و تایپۆگرافی دەکەن.',
-      objectiveHeading: 'ئامانجی پڕۆژە',
+      classificationLabel: 'دیزاینی تاقیکاری · Experimental Design',
+      objectiveHeading: '١. ئامانجی پڕۆژە',
       objective:
-        'تاقیکردنەوەی ڕیزبەندی و کۆنتراستی تایپۆگرافی بۆ پۆستەر، پاکێجینگ و پێکهاتەی ڕیکلامیی هاوچەرخ.',
-      roleHeading: 'ڕۆڵ و بەشداریم',
-      roleAndContribution:
-        'داڕشتنی بیرۆکەی بینراو، ڕێکخستنی پۆستەر و پاکێجینگ و تاقیکردنەوەی قەبارەی فۆنت و پێکهاتەکان.',
-      approachHeading: 'ڕێبازی دیزاین و گەشەپێدان',
-      designApproach:
-        'کۆنتراستی ڕوون، کەمکردنەوەی توخمی زیادە و پێدانی قورسایی بینراو بە فۆنت و ڕیزبەندیی پەڕە.',
-      toolsHeading: 'تەکنەلۆژیا و ئامرازەکان',
-      technologiesAndTools: ['Poster Composition', 'Editorial Typography', 'Print & Packaging Visuals'],
+        'تاقیکردنەوەی کۆنتراستی قەبارە، هاوسەنگیی پانتایی سپی و ڕیزبەندیی تایپۆگرافی لە پۆستەر و پاکێجینگی هاوچەرخدا.',
+      creativeDirectionHeading: '٢. ئاڕاستەی داهێنان و بڕیارەکانم',
+      creativeDirection:
+        'هەڵبژاردنی تۆنی مینیماڵیست، کەمکردنەوەی توخمی زیادە و گرنگیدان بە شێوەی ئەندازەیی و قورسایی فۆنت بۆ دروستکردنی هێزی بینراو.',
+      workflowHeading: '٣. ئامراز و ڕەوتی کارکردنی AI-Assisted',
+      workflow:
+        'تێکەڵکردنی توێژینەوەی تایپۆگرافی و ڕێکخستنی پێکهاتەیی لەگەڵ بەرهەمهێنانی مۆکئەپ و پشکنینی پۆستەری AI-Assisted.',
+      implementationHeading: '٤. جێبەجێکردن و چاکسازییەکان',
+      implementation:
+        'دوووبارە پێوانەکردنی مەوداکانی دەوروبەری فۆنت، باشترکردنی کۆنتراست و یەکخستنی ئاستە بینراوەکانی نێوان پۆستەر و بەرگی پاکێج.',
+      finalResultHeading: '٥. ئەنجامی کۆتایی',
+      finalResult:
+        'خوێندنەوەیەکی گرافیکیی تاقیکاری کە شێوازی ڕێکخستنی پۆستەر و چاپەمەنی بە زمانی بینراوی BASLUNE دەخاتە ڕوو.',
+      toolsHeading: 'ئامراز و ڕەوتی کار',
+      technologiesAndTools: [
+        'Editorial Poster Direction',
+        'AI-Assisted Visual Exploration',
+        'Print & Packaging Grids',
+      ],
     },
     'social-media-concept': {
-      classification: 'concept',
-      classificationLabel: 'پڕۆژەی کۆنسێپت (Concept Project)',
-      overviewHeading: 'تێڕوانینی گشتی',
-      overview:
-        'سیستەمی یەکگرتووی دیزاینی سۆشیال میدیا بۆ پۆست، ستۆری و ڕێکخستنی ناوەڕۆکی کەمپەینەکان.',
-      objectiveHeading: 'ئامانجی پڕۆژە',
+      classification: 'ai-assisted',
+      classificationLabel: 'کۆنسێپتی دیزاینی AI-Assisted · AI-Assisted Design Concept',
+      objectiveHeading: '١. ئامانجی پڕۆژە',
       objective:
-        'بونیادنانی تۆنێکی بینراوی یەکگرتوو بۆ فیدی ئینستاگرام و ستۆرییەکان تا پەیامی براند بە ڕوونی بگات.',
-      roleHeading: 'ڕۆڵ و بەشداریم',
-      roleAndContribution:
-        'داڕشتنی سیستەمی گریدی ٩-خانەیی، دیزاینی قاڵبی ستۆری و ڕێکخستنی ناوەڕۆکی کەمپەینەکان.',
-      approachHeading: 'ڕێبازی دیزاین و گەشەپێدان',
-      designApproach:
-        'گرنگیدان بە خوێنراوەیی فۆنت لەسەر شاشەی مۆبایل و پێکهاتەی مۆدیولار بۆ ئەوەی پۆستەکان لە تەنیشت یەکدا هاوسەنگ دەربکەون.',
-      toolsHeading: 'تەکنەلۆژیا و ئامرازەکان',
-      technologiesAndTools: ['Social Media Systems', 'Campaign Visual Direction', 'Grid Architecture'],
+        'بونیادنانی تۆنێکی بینراوی یەکگرتوو بۆ فیدی ئینستاگرام، ستۆری و کەمپەینەکان تا پەیامی براند بە خێرایی لەسەر شاشەی مۆبایل بخوێندرێتەوە.',
+      creativeDirectionHeading: '٢. ئاڕاستەی داهێنان و بڕیارەکانم',
+      creativeDirection:
+        'داڕشتنی هاوسەنگیی گریدی ٩-خانەیی، پێدانی قەبارەی ڕوون بە سەردێڕەکان و دانانی ڕیتمێکی ڕەنگی نەرم لە نێوان پۆستە یەک لە دوای یەکەکان.',
+      workflowHeading: '٣. ئامراز و ڕەوتی کارکردنی AI-Assisted',
+      workflow:
+        'ڕێکخستنی سیستەمی قاڵبی سۆشیال میدیا و تاقیکردنەوەی بینراوی فید لە ڕێگەی ڕەوتی کۆنسێپتسازی AI-Assisted و پشکنینی دەستیی تۆن و فۆرمات.',
+      implementationHeading: '٤. جێبەجێکردن و چاکسازییەکان',
+      implementation:
+        'تاقیکردنەوەی خوێنراوەیی دەقەکان لە قەبارەی بچووکی فیددا و یەکخستنی جێگەی لۆگۆ و نیشانەی براند بە تەواوی لەسەر پۆست و ستۆرییەکان.',
+      finalResultHeading: '٥. ئەنجامی کۆتایی',
+      finalResult:
+        'کۆنسێپتێکی یەکگرتووی سۆشیال میدیا کە پلانێکی ڕوون بۆ ڕیتمی فید و کەمپەینی مانگانە پێشکەش دەکات.',
+      toolsHeading: 'ئامراز و ڕەوتی کار',
+      technologiesAndTools: [
+        'Social Campaign Direction',
+        '9-Grid Architecture',
+        'AI-Assisted Concept Systems',
+      ],
     },
     'website-design-concept': {
       classification: 'experimental',
-      classificationLabel: 'دیزاینی تاقیکاری (Experimental Design)',
-      overviewHeading: 'تێڕوانینی گشتی',
-      overview:
-        'دیزاینی تاقیکاری بۆ ڕووکاری وێبسایتی سەردەمیانە لەسەر دێسکتۆپ و مۆبایل بە گرنگیدان بە ئەزموونی بەکارهێنەر.',
-      objectiveHeading: 'ئامانجی پڕۆژە',
+      classificationLabel: 'دیزاینی تاقیکاری · Experimental Design',
+      objectiveHeading: '١. ئامانجی پڕۆژە',
       objective:
-        'تاقیکردنەوەی پێکهاتەی خوێندنەوەی ئاسان، ڕیزبەندی زانیاری و گونجاوی ڕووکار لە نێوان شاشەی گەورە و مۆبایلدا.',
-      roleHeading: 'ڕۆڵ و بەشداریم',
-      roleAndContribution:
-        'لێکۆڵینەوەی ڕووکار، دیزاینی گریدی ڕێسپۆنسیڤ و ڕێکخستنی پێکهاتەکان بۆ دێسکتۆپ و مۆبایل.',
-      approachHeading: 'ڕێبازی دیزاین و گەشەپێدان',
-      designApproach:
-        'ڕووبەری هێمن و دوور لە ئاڵۆزی، کۆنتراستی خوێنراوە و کارلێکی ڕوون لە نێوان بەشەکانی پەڕەدا.',
-      toolsHeading: 'تەکنەلۆژیا و ئامرازەکان',
-      technologiesAndTools: ['Website UI Design', 'Responsive Grid Systems', 'Design Tokens'],
+        'تاقیکردنەوەی ڕیزبەندی خوێندنەوە، پێکهاتەی لاپەڕە و گونجاویی ڕووکاری وێبسایت لە نێوان شاشەی گەورەی دێسکتۆپ و مۆبایلدا.',
+      creativeDirectionHeading: '٢. ئاڕاستەی داهێنان و بڕیارەکانم',
+      creativeDirection:
+        'دروستکردنی ڕووکارێکی هێمن بە کەمترین ئاڵۆزی، هاوسەنگیی پێکهاتەیی لە نێوان ستوونی دەق و وێنەدا و ئاشنابوونی خێرا بە بەشەکان.',
+      workflowHeading: '٣. ئامراز و ڕەوتی کارکردنی AI-Assisted',
+      workflow:
+        'نەخشەسازی پێکهاتەی ڕێسپۆنسیڤ و پشکنینی چەندین جۆر ڕێکخستنی گرید بە هاوکاریی پڕۆتۆتایپینگ و دیزاین تۆکنی AI-Assisted.',
+      implementationHeading: '٤. جێبەجێکردن و چاکسازییەکان',
+      implementation:
+        'ڕێکخستنی خاڵەکانی گۆڕانی شاشە (Breakpoints)، پشکنینی کۆنتراست و تاقیکردنەوەی خوێنراوەیی فۆنت لە دۆخی ستوونیی مۆبایلدا.',
+      finalResultHeading: '٥. ئەنجامی کۆتایی',
+      finalResult:
+        'کۆنسێپتێکی تاقیکاریی UI/UX بۆ وێبسایت کە پێکهاتەیەکی پاک و ئامادە بۆ گەشەپێدانی فرۆنت-ئێند پێشکەش دەکات.',
+      toolsHeading: 'ئامراز و ڕەوتی کار',
+      technologiesAndTools: [
+        'UI/UX Architecture',
+        'Responsive Grid Tokens',
+        'AI-Assisted Prototyping',
+      ],
     },
   },
   en: {
     eloria: {
       classification: 'concept',
       classificationLabel: 'Concept Project',
-      overviewHeading: 'Project Overview',
-      overview:
-        'This portfolio case study centers on translating understated luxury packaging cues into an editorial skincare storefront with clear multi-language navigation and simulated admin controls.',
-      objectiveHeading: 'Objective',
+      objectiveHeading: '1. Project Objective',
       objective:
-        'Demonstrate how an editorial skincare storefront can combine calm product discovery, cart and checkout interactions, multilingual switching, and a demo admin interface in one cohesive web experience.',
-      roleHeading: 'My Contribution',
-      roleAndContribution:
-        'Independently led the entire concept: defined the brand atmosphere, designed the UI/UX storefront, and built the interactive multilingual HTML/CSS/JS frontend and demo admin flow.',
-      approachHeading: 'Design & Development Approach',
-      designApproach:
-        'Paired generous whitespace and restrained typographic contrast with responsive client-side state for product browsing, cart updates, checkout simulation, and live deployment on Cloudflare.',
-      toolsHeading: 'Technologies & Tools',
-      technologiesAndTools: ['Web UI/UX Design', 'HTML / CSS / JS', 'Multilingual Interface', 'Responsive Layout'],
+        'Demonstrate how an editorial skincare storefront can combine calm product discovery, cart and checkout interactions, multilingual switching, and a demo admin view in one cohesive concept.',
+      creativeDirectionHeading: '2. Creative Direction & Decisions',
+      creativeDirection:
+        'Defined an understated luxury atmosphere using generous ivory whitespace, warm editorial contrast, and quiet typography so skincare products stay central without visual noise.',
+      workflowHeading: '3. Tools & AI-Assisted Workflow',
+      workflow:
+        'Used AI-assisted prototyping to iterate rapidly on layout pacing and trilingual copy structure, paired with hand-structured HTML, CSS, and JavaScript storefront logic.',
+      implementationHeading: '4. Implementation & Refinements',
+      implementation:
+        'Built the responsive frontend for catalog filtering, cart updates, checkout simulation, and demo admin controls, refining mobile spacing and language transitions across viewports.',
+      finalResultHeading: '5. Final Result',
+      finalResult:
+        'A live interactive concept storefront hosted on Cloudflare Workers showing end-to-end luxury e-commerce flows (built as a portfolio concept, not an active commercial store).',
+      toolsHeading: 'Tools & Workflow',
+      technologiesAndTools: [
+        'UI/UX Direction',
+        'HTML / CSS / JavaScript',
+        'AI-Assisted Prototyping',
+        'Cloudflare Workers',
+      ],
     },
     'real-estate': {
       classification: 'completed',
       classificationLabel: 'Completed Project',
-      overviewHeading: 'Project Overview',
-      overview:
-        'Deployed live via GitHub Pages, this production residential showcase organizes property listings, architectural photography, and direct inquiry paths into a lightweight static web experience.',
-      objectiveHeading: 'Objective',
+      objectiveHeading: '1. Project Objective',
       objective:
-        'Give prospective residential buyers a fast, clutter-free way to browse listed properties and key specifications across both mobile and desktop screens.',
-      roleHeading: 'My Contribution',
-      roleAndContribution:
-        'Designed the custom UI layout, developed the responsive frontend codebase, organized property listing structures, and tested cross-device viewing.',
-      approachHeading: 'Design & Development Approach',
-      designApproach:
-        'Architectural layout clarity putting property photography first, backed by lightweight static HTML/CSS/JS structure hosted on GitHub Pages for instant page loads.',
-      toolsHeading: 'Technologies & Tools',
-      technologiesAndTools: ['Responsive Web Design', 'Custom UI Architecture', 'Frontend Web Development'],
+        'Deliver a fast, distraction-free residential website where prospective property buyers can browse listings, photography, and key details cleanly on mobile and desktop.',
+      creativeDirectionHeading: '2. Creative Direction & Decisions',
+      creativeDirection:
+        'Put architectural photography first inside restrained property cards with clear specification hierarchy and direct contact paths rather than heavy visual clutter.',
+      workflowHeading: '3. Tools & AI-Assisted Workflow',
+      workflow:
+        'Combined custom interface layout decisions with an AI-assisted frontend workflow to structure semantic HTML, responsive CSS, and lightweight interactive scripts.',
+      implementationHeading: '4. Implementation & Refinements',
+      implementation:
+        'Refined property card alignment, tested image aspect ratios across breakpoints, and verified clean touch navigation on smaller phone screens prior to release.',
+      finalResultHeading: '5. Final Result',
+      finalResult:
+        'A completed, fast-loading residential showcase website deployed live on GitHub Pages with clean responsiveness across devices.',
+      toolsHeading: 'Tools & Workflow',
+      technologiesAndTools: [
+        'Responsive Web Design',
+        'HTML / CSS / JavaScript',
+        'AI-Assisted Workflow',
+        'GitHub Pages',
+      ],
     },
     'baslune-commerce': {
       classification: 'completed',
       classificationLabel: 'Completed Project',
-      overviewHeading: 'Project Overview',
-      overview:
-        'Organizing apparel, personal audio, homeware, and skincare into a unified digital catalog, this live deployment prioritizes predictable filtering, cart clarity, and instant directionality switching.',
-      objectiveHeading: 'Objective',
+      objectiveHeading: '1. Project Objective',
       objective:
-        'Deliver a unified trilingual e-commerce platform where shoppers can search, filter across categories, and manage a responsive cart seamlessly in Kurdish, Arabic, or English.',
-      roleHeading: 'My Contribution',
-      roleAndContribution:
-        'Owned the UI/UX architecture, engineered the React + TypeScript storefront frontend, structured the multi-category catalog, and implemented full RTL/LTR localization.',
-      approachHeading: 'Design & Development Approach',
-      designApproach:
-        'Combined restrained editorial product cards with modular React state and Tailwind CSS directional tokens so layout alignment switches cleanly between RTL and LTR.',
-      toolsHeading: 'Technologies & Tools',
-      technologiesAndTools: ['React', 'TypeScript', 'Tailwind CSS', 'RTL / LTR Localization'],
+        'Build a trilingual online storefront where shoppers can search, filter multi-category products, and manage a cart seamlessly in Sorani Kurdish, Arabic, or English.',
+      creativeDirectionHeading: '2. Creative Direction & Decisions',
+      creativeDirection:
+        'Designed clean editorial product cards spanning apparel, tech, homeware, and skincare while maintaining identical visual balance across both RTL and LTR layouts.',
+      workflowHeading: '3. Tools & AI-Assisted Workflow',
+      workflow:
+        'Engineered with React, TypeScript, and Tailwind CSS alongside an AI-assisted development workflow for component structuring, filter logic, and trilingual copy consistency.',
+      implementationHeading: '4. Implementation & Refinements',
+      implementation:
+        'Tested instant RTL/LTR direction switching, refined category filtering and live search state, and fixed mobile cart spacing and touch targets.',
+      finalResultHeading: '5. Final Result',
+      finalResult:
+        'A live, responsive trilingual e-commerce web application deployed on Vercel supporting smooth browsing and cart management.',
+      toolsHeading: 'Tools & Workflow',
+      technologiesAndTools: [
+        'React & TypeScript',
+        'Tailwind CSS',
+        'RTL / LTR Localization',
+        'AI-Assisted Coding & QA',
+        'Vercel',
+      ],
     },
     'baslune-real-estate-platform': {
       classification: 'completed',
       classificationLabel: 'Completed Project',
-      overviewHeading: 'Project Overview',
-      overview:
-        'Structured around a 10-plate architectural showcase spanning Erbil towers, villas, and interiors, this live React platform pairs trilingual navigation with calm property metadata.',
-      objectiveHeading: 'Objective',
+      objectiveHeading: '1. Project Objective',
       objective:
-        'Present residential towers, villas, and architectural interiors in an editorial web format that balances immersive imagery with structured trilingual property information.',
-      roleHeading: 'My Contribution',
-      roleAndContribution:
-        'Directed the visual gallery selection, designed the property showcase UI, and built the trilingual React + TypeScript web application deployed to Vercel.',
-      approachHeading: 'Design & Development Approach',
-      designApproach:
-        'Gave architectural photography primary visual breathing room while structuring responsive React components and consistent Kurdish, Arabic, and English typography.',
-      toolsHeading: 'Technologies & Tools',
-      technologiesAndTools: ['React', 'TypeScript', 'Tailwind CSS', 'Trilingual UI System'],
+        'Present residential towers, villas, and architectural interiors in a cohesive web showcase balancing large architectural plates with trilingual property information.',
+      creativeDirectionHeading: '2. Creative Direction & Decisions',
+      creativeDirection:
+        'Gave architectural photography primary visual breathing room and paired calm dark/ivory contrast tokens with balanced typography rules for Kurdish, Arabic, and English.',
+      workflowHeading: '3. Tools & AI-Assisted Workflow',
+      workflow:
+        'Built with React, TypeScript, and Tailwind CSS supported by an AI-assisted workflow to organize the 10-plate property catalog and streamline responsive gallery state.',
+      implementationHeading: '4. Implementation & Refinements',
+      implementation:
+        'Polished gallery pacing, checked typography alignment across all three scripts, and tested mobile layout integrity before production deployment.',
+      finalResultHeading: '5. Final Result',
+      finalResult:
+        'A live trilingual real estate showcase platform deployed on Vercel presenting 10 architectural plates with calm editorial structure.',
+      toolsHeading: 'Tools & Workflow',
+      technologiesAndTools: [
+        'React & TypeScript',
+        'Tailwind CSS',
+        'Trilingual RTL / LTR UI',
+        'AI-Assisted Workflow',
+        'Vercel',
+      ],
     },
     'baslune-clinicu': {
       classification: 'completed',
       classificationLabel: 'Completed Project',
-      overviewHeading: 'Project Overview',
-      overview:
-        'Built for clinical clarity and patient confidence in Erbil, this live deployment connects reception storytelling, treatment comparisons, and guided appointment scheduling in one interface.',
-      objectiveHeading: 'Objective',
+      objectiveHeading: '1. Project Objective',
       objective:
-        'Help trilingual clinic visitors explore real treatment outcomes, ask reception questions at any hour, and complete appointment booking through a guided 4-step WhatsApp flow.',
-      roleHeading: 'My Contribution',
-      roleAndContribution:
-        'Designed the clinical UI/UX, built the React + TypeScript platform, implemented the 4-step booking flow and Before/After gallery, and integrated the AI receptionist chatbot.',
-      approachHeading: 'Design & Development Approach',
-      designApproach:
-        'Grounded calm hospitality aesthetics in modular React step-state logic, explicit RTL/LTR typography rules, and production hosting on Vercel.',
-      toolsHeading: 'Technologies & Tools',
-      technologiesAndTools: ['React', 'TypeScript', 'AI Receptionist Integration', 'Vercel Deployment'],
+        'Help trilingual clinic visitors in Erbil inspect treatment outcomes, ask reception questions 24/7, and complete appointment booking through a guided 4-step WhatsApp flow.',
+      creativeDirectionHeading: '2. Creative Direction & Decisions',
+      creativeDirection:
+        'Chose calm marble and botanical clinical tones to reinforce medical trust, paired with transparent Before/After comparisons and a step-by-step booking UX.',
+      workflowHeading: '3. Tools & AI-Assisted Workflow',
+      workflow:
+        'Developed with React, TypeScript, and Tailwind CSS using AI-assisted workflows for multi-step booking state logic, multilingual alignment, and AI receptionist chatbot integration.',
+      implementationHeading: '4. Implementation & Refinements',
+      implementation:
+        'Verified WhatsApp booking payload handoffs, tested Before/After clarity on mobile screens, and refined chatbot prompt boundaries and trilingual responses.',
+      finalResultHeading: '5. Final Result',
+      finalResult:
+        'A production clinic web platform live on Vercel uniting trilingual patient UX, Before/After clinical views, 4-step WhatsApp scheduling, and 24/7 AI reception.',
+      toolsHeading: 'Tools & Workflow',
+      technologiesAndTools: [
+        'React & TypeScript',
+        'AI Receptionist Integration',
+        '4-Step WhatsApp Flow',
+        'AI-Assisted Engineering',
+        'Vercel',
+      ],
     },
     'baslune-specialty-coffee': {
-      classification: 'concept',
-      classificationLabel: 'Concept Project',
-      overviewHeading: 'Project Overview',
-      overview:
-        'A complete specialty coffee brand identity and website concept uniting packaging, printed menus, spatial art direction, and a live interactive web demo.',
-      objectiveHeading: 'Objective',
+      classification: 'ai-assisted',
+      classificationLabel: 'AI-Assisted Design Concept',
+      objectiveHeading: '1. Project Objective',
       objective:
-        'Illustrate how physical specialty coffee brand touchpoints—bags, cups, menus, and cafe signage—translate cohesively into an interactive website concept.',
-      roleHeading: 'My Contribution',
-      roleAndContribution:
-        'Led the art direction, designed the wordmark and crescent monogram, produced 10 packaging/menu/interior plates, and designed the companion web concept.',
-      approachHeading: 'Design & Development Approach',
-      designApproach:
-        'Balanced warm espresso and ivory surfaces with restrained serif wordmarks and structured geometric grids carried across both print plates and web layout.',
-      toolsHeading: 'Technologies & Tools',
-      technologiesAndTools: ['Brand Identity System', 'Packaging Direction', 'Editorial Print Layout', 'Web Concept'],
+        'Explore how a unified specialty coffee brand identity translates across roast bags, cups, printed menus, interior ambiance, and a companion website concept.',
+      creativeDirectionHeading: '2. Creative Direction & Decisions',
+      creativeDirection:
+        'Set the creative direction around warm espresso, ivory, and champagne gold tones, pairing the BASLUNE wordmark and crescent emblem across physical and digital touchpoints.',
+      workflowHeading: '3. Tools & AI-Assisted Workflow',
+      workflow:
+        'Generated and curated 10 brand, packaging, menu, and interior plates through an AI-assisted visual concepting workflow, combined with companion web UI concepting.',
+      implementationHeading: '4. Implementation & Refinements',
+      implementation:
+        'Reviewed, filtered, and refined visual outputs across multiple iterations to keep typography, emblem placement, packaging proportions, and tone consistent across all 10 plates.',
+      finalResultHeading: '5. Final Result',
+      finalResult:
+        'A cohesive 10-plate AI-assisted coffee brand and website concept showcase demonstrating full cross-channel creative direction (concept showcase, not a client commission).',
+      toolsHeading: 'Tools & Workflow',
+      technologiesAndTools: [
+        'Art Direction & Curation',
+        'AI-Assisted Visual Concepting',
+        'Packaging & Menu Layout',
+        'Web Concept Showcase',
+      ],
     },
     'brand-identity-concept': {
-      classification: 'concept',
-      classificationLabel: 'Concept Project',
-      overviewHeading: 'Project Overview',
-      overview:
-        'A cohesive brand identity system exploration spanning logomarks, circular seals, color tokens, and tactile print stationery.',
-      objectiveHeading: 'Objective',
+      classification: 'ai-assisted',
+      classificationLabel: 'AI-Assisted Design Concept',
+      objectiveHeading: '1. Project Objective',
       objective:
-        'Show how disciplined visual identity guidelines maintain consistency from small-scale seals and business cards to packaging.',
-      roleHeading: 'My Contribution',
-      roleAndContribution:
-        'Crafted the monogram geometry, calibrated the brand color tokens, paired the typography hierarchy, and assembled the print stationery system.',
-      approachHeading: 'Design & Development Approach',
-      designApproach:
-        'Applied geometric restraint, balanced negative space, and clear sizing rules so marks remain legible across tactile print and digital screens.',
-      toolsHeading: 'Technologies & Tools',
-      technologiesAndTools: ['Logo & Monogram Systems', 'Typography Guidelines', 'Print Stationery Direction'],
+        'Demonstrate how visual identity rules—wordmarks, circular seals, color tokens, and stationery guidelines—stay consistent across print and packaging surfaces.',
+      creativeDirectionHeading: '2. Creative Direction & Decisions',
+      creativeDirection:
+        'Directed the monogram geometry, balanced negative-space rules, tactile ivory paper palette, and typography hierarchy across stationery and packaging mockups.',
+      workflowHeading: '3. Tools & AI-Assisted Workflow',
+      workflow:
+        'Used AI-assisted concept generation paired with deliberate creative direction and curation to explore cohesive brand stationery and identity presentation boards.',
+      implementationHeading: '4. Implementation & Refinements',
+      implementation:
+        'Checked mark legibility at small card scale, calibrated color consistency across surfaces, and organized the visual identity board for portfolio inspection.',
+      finalResultHeading: '5. Final Result',
+      finalResult:
+        'A curated AI-assisted brand identity board illustrating complete stationery, seal, and packaging direction.',
+      toolsHeading: 'Tools & Workflow',
+      technologiesAndTools: [
+        'Visual Identity Direction',
+        'AI-Assisted Concept Boards',
+        'Typography & Color Systems',
+      ],
     },
     'graphic-design-concept': {
       classification: 'experimental',
       classificationLabel: 'Experimental Design',
-      overviewHeading: 'Project Overview',
-      overview:
-        'An experimental study of editorial posters, typographic compositions, and print-first visual communication.',
-      objectiveHeading: 'Objective',
+      objectiveHeading: '1. Project Objective',
       objective:
-        'Test expressive scale contrast, foil-accent balance, and minimalist visual storytelling across print poster and packaging sleeve formats.',
-      roleHeading: 'My Contribution',
-      roleAndContribution:
-        'Developed the visual concepts, composed the poster and packaging layouts, and refined typographic proportions across each experimental frame.',
-      approachHeading: 'Design & Development Approach',
-      designApproach:
-        'Prioritized strong typographic hierarchy, intentional negative space, and clean ink-to-paper balance without unnecessary ornament.',
-      toolsHeading: 'Technologies & Tools',
-      technologiesAndTools: ['Poster Composition', 'Editorial Typography', 'Print & Packaging Visuals'],
+        'Test expressive typographic scale contrast, intentional negative space, and editorial balance across minimalist poster and packaging sleeve concepts.',
+      creativeDirectionHeading: '2. Creative Direction & Decisions',
+      creativeDirection:
+        'Stripped away excess ornament to focus on geometric structure, restrained gold-accent hierarchy, and crisp ink-to-paper visual rhythm.',
+      workflowHeading: '3. Tools & AI-Assisted Workflow',
+      workflow:
+        'Combined editorial grid studies and coded layout structure with AI-assisted visual exploration for rapid poster and print concept iteration.',
+      implementationHeading: '4. Implementation & Refinements',
+      implementation:
+        'Adjusted headline-to-margin proportions, refined contrast across warm paper grounds, and selected the strongest geometric compositions.',
+      finalResultHeading: '5. Final Result',
+      finalResult:
+        'An experimental graphic design study highlighting editorial discipline, poster hierarchy, and print packaging balance.',
+      toolsHeading: 'Tools & Workflow',
+      technologiesAndTools: [
+        'Editorial Poster Direction',
+        'AI-Assisted Visual Exploration',
+        'Print & Packaging Grids',
+      ],
     },
     'social-media-concept': {
-      classification: 'concept',
-      classificationLabel: 'Concept Project',
-      overviewHeading: 'Project Overview',
-      overview:
-        'A structured social media design system unifying feed grids, story templates, and visual campaign rhythm.',
-      objectiveHeading: 'Objective',
+      classification: 'ai-assisted',
+      classificationLabel: 'AI-Assisted Design Concept',
+      objectiveHeading: '1. Project Objective',
       objective:
-        'Establish repeatable brand consistency across mobile-first 9-grid feeds, vertical stories, and promotional campaign announcements.',
-      roleHeading: 'My Contribution',
-      roleAndContribution:
-        'Architected the 9-grid layout system, designed the story and campaign post templates, and structured the monthly content rhythm.',
-      approachHeading: 'Design & Development Approach',
-      designApproach:
-        'Focused on thumb-stop readability at mobile scale with modular grid templates that keep adjacent feed posts visually unified.',
-      toolsHeading: 'Technologies & Tools',
-      technologiesAndTools: ['Social Media Systems', 'Campaign Visual Direction', 'Grid Architecture'],
+        'Establish repeatable brand consistency across mobile-first 9-grid feeds, vertical stories, and promotional campaign layouts.',
+      creativeDirectionHeading: '2. Creative Direction & Decisions',
+      creativeDirection:
+        'Defined modular 9-grid rhythm, clean focal framing, and high-contrast headline hierarchy so adjacent feed tiles feel unified rather than fragmented.',
+      workflowHeading: '3. Tools & AI-Assisted Workflow',
+      workflow:
+        'Combined structured social campaign planning with AI-assisted visual concepting and coded template styling to maintain consistent emblem placement and palette balance.',
+      implementationHeading: '4. Implementation & Refinements',
+      implementation:
+        'Tested headline legibility at small mobile feed widths and verified consistent spacing and logo proportions across posts and stories.',
+      finalResultHeading: '5. Final Result',
+      finalResult:
+        'An AI-assisted social media design system presenting a cohesive 9-grid visual direction and story layout structure.',
+      toolsHeading: 'Tools & Workflow',
+      technologiesAndTools: [
+        'Social Campaign Direction',
+        '9-Grid Architecture',
+        'AI-Assisted Concept Systems',
+      ],
     },
     'website-design-concept': {
       classification: 'experimental',
       classificationLabel: 'Experimental Design',
-      overviewHeading: 'Project Overview',
-      overview:
-        'An experimental exploration of responsive desktop and mobile web UI architectures centered on editorial clarity.',
-      objectiveHeading: 'Objective',
+      objectiveHeading: '1. Project Objective',
       objective:
-        'Refine section pacing, readable web typography, and clear navigation hierarchy across desktop and mobile viewports without decorative clutter.',
-      roleHeading: 'My Contribution',
-      roleAndContribution:
-        'Explored the interface layouts, defined the responsive desktop/mobile grid proportions, and structured the component hierarchy.',
-      approachHeading: 'Design & Development Approach',
-      designApproach:
-        'Paired calm neutral surfaces and accessible contrast tokens with predictable spacing breakpoints from wide desktop down to single-column mobile.',
-      toolsHeading: 'Technologies & Tools',
-      technologiesAndTools: ['Website UI Design', 'Responsive Grid Systems', 'Design Tokens'],
+        'Refine section pacing, readable web typography, and clear navigation hierarchy across wide desktop and compact mobile screens.',
+      creativeDirectionHeading: '2. Creative Direction & Decisions',
+      creativeDirection:
+        'Chose calm neutral surfaces, generous vertical breathing room, and predictable visual anchors so users scan content effortlessly.',
+      workflowHeading: '3. Tools & AI-Assisted Workflow',
+      workflow:
+        'Explored multi-viewport layouts using responsive grid systems, design tokens, and AI-assisted UI prototyping.',
+      implementationHeading: '4. Implementation & Refinements',
+      implementation:
+        'Calibrated desktop-to-mobile breakpoint shifts, checked contrast readability, and simplified interactive controls to keep the interface uncluttered.',
+      finalResultHeading: '5. Final Result',
+      finalResult:
+        'An experimental web UI architecture concept demonstrating disciplined spacing, contrast, and cross-device layout parity.',
+      toolsHeading: 'Tools & Workflow',
+      technologiesAndTools: [
+        'UI/UX Architecture',
+        'Responsive Grid Tokens',
+        'AI-Assisted Prototyping',
+      ],
     },
   },
   ar: {
     eloria: {
       classification: 'concept',
-      classificationLabel: 'مشروع مفاهيمي (Concept Project)',
-      overviewHeading: 'نظرة عامة',
-      overview:
-        'تركّز دراسة الحالة هذه على تحويل طابع التغليف الفاخر الهادئ إلى واجهة متجر تحريرية للعناية بالبشرة، مع إبراز إيقاع عرض المنتجات، وسلاسة التنقل متعدد اللغات، ونموذج لوحة إدارة تجريبية.',
-      objectiveHeading: 'هدف المشروع',
+      classificationLabel: 'مشروع مفاهيمي · Concept Project',
+      objectiveHeading: '١. هدف المشروع',
       objective:
-        'تقديم نموذج عملي لمتجر عناية بالبشرة يجمع بين تصفح المنتجات، وسلة التسوق وإتمام الطلب، وتبديل اللغات، ولوحة إدارة تجريبية في تجربة واحدة.',
-      roleHeading: 'دوري ومساهمتي',
-      roleAndContribution:
-        'نفّذتُ المشروع كاملاً من بناء الهوية المفاهيمية وتصميم تجربة وواجهة المستخدم UI/UX حتى تطوير الواجهة الأمامية بـ HTML/CSS/JS ونشر النموذج.',
-      approachHeading: 'نهج التصميم والتطوير',
-      designApproach:
-        'الاعتماد على مساحات بيضاء متوازنة وتباين طباعي هادئ مع منطق واجهة متجاوب يدير السلة والطلب وتعدد اللغات بسلاسة على Cloudflare.',
-      toolsHeading: 'التقنيات والأدوات',
-      technologiesAndTools: ['Web UI/UX Design', 'HTML / CSS / JS', 'Multilingual Interface', 'Responsive Layout'],
+        'تقديم نموذج عملي لمتجر عناية بالبشرة يجمع بين تصفح المنتجات بهدوء، وسلة التسوق وإتمام الطلب، وتبديل اللغات، ولوحة إدارة تجريبية في تجربة واحدة.',
+      creativeDirectionHeading: '٢. التوجيه الإبداعي والقرارات التصميمية',
+      creativeDirection:
+        'اعتماد طابع فخامة هادئ يرتكز على المساحات العاجية الواسعة والتباين الطباعي المتزن لتبقى المنتجات في الصدارة دون تشويش بصري.',
+      workflowHeading: '٣. الأدوات وسير العمل بمساعدة AI',
+      workflow:
+        'استخدام النمذجة الأولية بمساعدة الذكاء الاصطناعي لتسريع اختبار تخطيط الصفحات والنصوص متعددة اللغات، مع بناء الواجهة بـ HTML وCSS وJavaScript.',
+      implementationHeading: '٤. التنفيذ والتحسينات',
+      implementation:
+        'برمجة تصفية المنتجات وتحديث السلة ومحاكاة الدفع ولوحة الإدارة التجريبية، ثم اختبار سرعة التفاعل وتوافق الشاشات الصغيرة قبل النشر.',
+      finalResultHeading: '٥. النتيجة النهائية',
+      finalResult:
+        'نموذج متجر تفاعلي مباشر منشور على Cloudflare Workers يستعرض تجربة تجارة إلكترونية متكاملة (مشروع مفهومي للمحفظة وليس متجراً تجارياً فعلياً).',
+      toolsHeading: 'الأدوات وسير العمل',
+      technologiesAndTools: [
+        'UI/UX Direction',
+        'HTML / CSS / JavaScript',
+        'AI-Assisted Prototyping',
+        'Cloudflare Workers',
+      ],
     },
     'real-estate': {
       classification: 'completed',
-      classificationLabel: 'مشروع مكتمل (Completed Project)',
-      overviewHeading: 'نظرة عامة',
-      overview:
-        'منصة سكنية منشورة مباشرة عبر GitHub Pages تنظّم قوائم العقارات، والصور المعمارية، ومسارات الاستفسار المباشر ضمن تجربة ويب ثابتة خفيفة وسريعة على الهاتف وسطح المكتب.',
-      objectiveHeading: 'هدف المشروع',
+      classificationLabel: 'مشروع مكتمل · Completed Project',
+      objectiveHeading: '١. هدف المشروع',
       objective:
-        'توفير تجربة تصفح منظمة وسريعة للباحثين عن العقارات تبرز الصور والمواصفات بوضوح عبر الهاتف وسطح المكتب.',
-      roleHeading: 'دوري ومساهمتي',
-      roleAndContribution:
-        'صمّمتُ واجهة المستخدم المخصصة، وطوّرتُ كود الواجهة الأمامية المتجاوب، ونظّمتُ عرض قوائم العقارات مع اختبار التوافق عبر الشاشات.',
-      approachHeading: 'نهج التصميم والتطوير',
-      designApproach:
-        'بنية معمارية نظيفة تمنح الأولوية لصور العقارات، مدعومة بكود HTML/CSS/JS خفيف الوزن ومنشور عبر GitHub Pages لسرعة التحميل.',
-      toolsHeading: 'التقنيات والأدوات',
-      technologiesAndTools: ['Responsive Web Design', 'Custom UI Architecture', 'Frontend Web Development'],
+        'توفير موقع عقاري سريع وخالٍ من التعقيد يتيح للمستخدمين استعراض العقارات والصور والمواصفات الأساسية بوضوح عبر الهاتف وسطح المكتب.',
+      creativeDirectionHeading: '٢. التوجيه الإبداعي والقرارات التصميمية',
+      creativeDirection:
+        'منح التصوير المعماري الأولوية البصرية داخل بطاقات منظمة بتسلسل واضح للبيانات ومسارات تواصل مباشرة.',
+      workflowHeading: '٣. الأدوات وسير العمل بمساعدة AI',
+      workflow:
+        'الجمع بين قرارات التخطيط المخصصة وسير عمل مدعوم بالذكاء الاصطناعي لكتابة وهيكلة كود HTML/CSS/JS خفيف الوزن.',
+      implementationHeading: '٤. التنفيذ والتحسينات',
+      implementation:
+        'ضبط محاذاة بطاقات العقارات، ومراجعة أبعاد الصور عبر مختلف القياسات، واختبار سهولة اللمس والتنقل على شاشات الهواتف.',
+      finalResultHeading: '٥. النتيجة النهائية',
+      finalResult:
+        'موقع عقارات مكتمل وسريع التحميل منشور مباشرة على GitHub Pages بتوافق سلس عبر جميع الأجهزة.',
+      toolsHeading: 'الأدوات وسير العمل',
+      technologiesAndTools: [
+        'Responsive Web Design',
+        'HTML / CSS / JavaScript',
+        'AI-Assisted Workflow',
+        'GitHub Pages',
+      ],
     },
     'baslune-commerce': {
       classification: 'completed',
-      classificationLabel: 'مشروع مكتمل (Completed Project)',
-      overviewHeading: 'نظرة عامة',
-      overview:
-        'يجمع هذا المتجر المنشور فعلياً بين الأزياء، والصوتيات الشخصية، ومستلزمات المنزل، والعناية بالبشرة في كتالوج رقمي موحد يركّز على سرعة التصفية، ووضوح سلة التسوق، والتبديل الفوري لاتجاه اللغات الثلاث.',
-      objectiveHeading: 'هدف المشروع',
+      classificationLabel: 'مشروع مكتمل · Completed Project',
+      objectiveHeading: '١. هدف المشروع',
       objective:
-        'بناء متجر إلكتروني ثلاثي اللغات يتيح للمستخدم البحث والتصفية حسب الفئة وإدارة سلة التسوق بسلاسة بالكوردية والعربية والإنجليزية.',
-      roleHeading: 'دوري ومساهمتي',
-      roleAndContribution:
-        'صمّمتُ بنية UI/UX، وبرمجتُ الواجهة كاملة بـ React وTypeScript، ونظّمتُ أقسام الكتالوج مع دعم متكامل لاتجاهي RTL وLTR.',
-      approachHeading: 'نهج التصميم والتطوير',
-      designApproach:
-        'بطاقات منتجات تحريرية واضحة مبنية بمكونات React معيارية ورموز اتجاه Tailwind CSS لضمان انتقال سلس بين اللغات الثلاث.',
-      toolsHeading: 'التقنيات والأدوات',
-      technologiesAndTools: ['React', 'TypeScript', 'Tailwind CSS', 'RTL / LTR Localization'],
+        'بناء متجر إلكتروني ثلاثي اللغات يتيح للمستخدم البحث والتصفية عبر عدة فئات وإدارة سلة التسوق بسلاسة بالكوردية والعربية والإنجليزية.',
+      creativeDirectionHeading: '٢. التوجيه الإبداعي والقرارات التصميمية',
+      creativeDirection:
+        'تصميم بطاقات منتجات تحريرية موحدة تشمل الأزياء والتقنية والمنزل والعناية بالبشرة مع توازن بصري متطابق في اتجاهي RTL وLTR.',
+      workflowHeading: '٣. الأدوات وسير العمل بمساعدة AI',
+      workflow:
+        'التطوير باستخدام React وTypeScript وTailwind CSS مع مسار عمل مدعوم بالذكاء الاصطناعي لبناء المكونات ومنطق التصفية وتناسق النصوص ثلاثية اللغات.',
+      implementationHeading: '٤. التنفيذ والتحسينات',
+      implementation:
+        'اختبار التحويل الفوري لاتجاه RTL وLTR، وضبط حالة البحث والتصفية، وتحسين تباعد سلة التسوق وأزرار اللمس على الهاتف.',
+      finalResultHeading: '٥. النتيجة النهائية',
+      finalResult:
+        'منصة تجارة إلكترونية ثلاثية اللغات منشورة وفعالة على Vercel توفر تجربة تصفح وشراء واضحة وسريعة.',
+      toolsHeading: 'الأدوات وسير العمل',
+      technologiesAndTools: [
+        'React & TypeScript',
+        'Tailwind CSS',
+        'RTL / LTR Localization',
+        'AI-Assisted Coding & QA',
+        'Vercel',
+      ],
     },
     'baslune-real-estate-platform': {
       classification: 'completed',
-      classificationLabel: 'مشروع مكتمل (Completed Project)',
-      overviewHeading: 'نظرة عامة',
-      overview:
-        'منصة React منشورة ترتكز على معرض معماري من ١٠ لوحات تغطي أبراج أربيل والفلل والتصاميم الداخلية، مع تنقل ثلاثي اللغات وتنظيم هادئ لبيانات كل عقار.',
-      objectiveHeading: 'هدف المشروع',
+      classificationLabel: 'مشروع مكتمل · Completed Project',
+      objectiveHeading: '١. هدف المشروع',
       objective:
-        'عرض المشاريع السكنية والفلل الفاخرة في قالب بصري معماري يوازن بين جودة التصوير ووضوح البيانات بثلاث لغات.',
-      roleHeading: 'دوري ومساهمتي',
-      roleAndContribution:
-        'تولّيتُ التوجيه البصري، وتصميم الواجهة، وتنسيق المعرض المعماري من ١٠ لوحات، وتطوير منصة React وTypeScript المنشورة على Vercel.',
-      approachHeading: 'نهج التصميم والتطوير',
-      designApproach:
-        'منح التصوير المعماري مساحة العرض الأساسية مع مكونات React متجاوبة وتنسيق خطي متوازن بين الكوردية والعربية والإنجليزية.',
-      toolsHeading: 'التقنيات والأدوات',
-      technologiesAndTools: ['React', 'TypeScript', 'Tailwind CSS', 'Trilingual UI System'],
+        'عرض الأبراج السكنية والفلل والتصاميم الداخلية في منصة ويب متماسكة توازن بين جودة اللوحات المعمارية ووضوح المعلومات بثلاث لغات.',
+      creativeDirectionHeading: '٢. التوجيه الإبداعي والقرارات التصميمية',
+      creativeDirection:
+        'إعطاء التصوير المعماري المساحة الأساسية مع لوحة ألوان داكنة وعاجية هادئة وتنسيق خطوط مضبوط للكوردية والعربية والإنجليزية.',
+      workflowHeading: '٣. الأدوات وسير العمل بمساعدة AI',
+      workflow:
+        'بناء التطبيق عبر React وTypeScript وTailwind CSS بالاستعانة بسير عمل AI-Assisted لتنظيم كتالوج اللوحات الـ ١٠ وتخطيط المعرض المتجاوب.',
+      implementationHeading: '٤. التنفيذ والتحسينات',
+      implementation:
+        'تحسين إيقاع عرض المعرض، ومراجعة اتجاه الخطوط الثلاثة، واختبار استقرار الشبكة المعمارية على الهواتف قبل النشر.',
+      finalResultHeading: '٥. النتيجة النهائية',
+      finalResult:
+        'منصة عقارية ثلاثية اللغات منشورة على Vercel تعرض ١٠ لوحات معمارية ببنية تحريرية واضحة ومتزنة.',
+      toolsHeading: 'الأدوات وسير العمل',
+      technologiesAndTools: [
+        'React & TypeScript',
+        'Tailwind CSS',
+        'Trilingual RTL / LTR UI',
+        'AI-Assisted Workflow',
+        'Vercel',
+      ],
     },
     'baslune-clinicu': {
       classification: 'completed',
-      classificationLabel: 'مشروع مكتمل (Completed Project)',
-      overviewHeading: 'نظرة عامة',
-      overview:
-        'دراسة حالة لمنصة عيادة طبية وتجميلية في أربيل تربط بين تجربة الاستقبال الراقية، ومعرض مقارنة النتائج السريرية، ومسار حجز المواعيد الموجه في واجهة واحدة عالية الموثوقية.',
-      objectiveHeading: 'هدف المشروع',
+      classificationLabel: 'مشروع مكتمل · Completed Project',
+      objectiveHeading: '١. هدف المشروع',
       objective:
-        'تسهيل تواصل المرضى بثلاث لغات عبر استعراض النتائج الواقعية للعيادة، وتوفير استقبال ذكي مستمر وحجز مواعيد من ٤ خطوات عبر واتساب.',
-      roleHeading: 'دوري ومساهمتي',
-      roleAndContribution:
-        'صمّمتُ واجهة وتجربة المستخدم، وطوّرتُ التطبيق بـ React وTypeScript، وبنيتُ مسار الحجز ومعرض قبل وبعد، وأدمجتُ مساعد الاستقبال الذكي.',
-      approachHeading: 'نهج التصميم والتطوير',
-      designApproach:
-        'طابع طبي هادئ مدعوم بإدارة حالة واضحة لمسار الحجز ذي الخطوات الأربع، وتوافق كامل لاتجاهي RTL وLTR مع النشر عبر Vercel.',
-      toolsHeading: 'التقنيات والأدوات',
-      technologiesAndTools: ['React', 'TypeScript', 'AI Receptionist Integration', 'Vercel Deployment'],
+        'تمكين زوار العيادة في أربيل بثلاث لغات من الاطلاع على النتائج السريرية، وطرح الاستفسارات على مدار الساعة، وحجز المواعيد عبر مسار واتساب من ٤ خطوات.',
+      creativeDirectionHeading: '٢. التوجيه الإبداعي والقرارات التصميمية',
+      creativeDirection:
+        'اختيار ألوان طبية هادئة من الرخام والأخضر النباتي لتعزيز الثقة، مع مقارنة شفافة لنتائج قبل وبعد وتجربة حجز مقسمة لخطوات واضحة.',
+      workflowHeading: '٣. الأدوات وسير العمل بمساعدة AI',
+      workflow:
+        'تطوير الواجهة بـ React وTypeScript وTailwind CSS مع مسار عمل مدعوم بالذكاء الاصطناعي لمنطق خطوات الحجز الأربع ودمج مساعد الاستقبال الذكي.',
+      implementationHeading: '٤. التنفيذ والتحسينات',
+      implementation:
+        'اختبار تمرير بيانات الحجز إلى واتساب، ومراجعة وضوح صور قبل وبعد على الهاتف، وضبط ردود المساعد الذكي باللغات الثلاث.',
+      finalResultHeading: '٥. النتيجة النهائية',
+      finalResult:
+        'منصة عيادة متكاملة منشورة على Vercel تجمع بين الواجهة ثلاثية اللغات، ومعرض النتائج، وحجز الواتساب، والاستقبال الذكي على مدار الساعة.',
+      toolsHeading: 'الأدوات وسير العمل',
+      technologiesAndTools: [
+        'React & TypeScript',
+        'AI Receptionist Integration',
+        '4-Step WhatsApp Flow',
+        'AI-Assisted Engineering',
+        'Vercel',
+      ],
     },
     'baslune-specialty-coffee': {
-      classification: 'concept',
-      classificationLabel: 'مشروع مفاهيمي (Concept Project)',
-      overviewHeading: 'نظرة عامة',
-      overview:
-        'مفهوم متكامل لبناء علامة قهوة مختصة يشمل الهوية البصرية، والتغليف، والقوائم المطبوعة، وتجربة موقع ويب تفاعلي.',
-      objectiveHeading: 'هدف المشروع',
+      classification: 'ai-assisted',
+      classificationLabel: 'مفهوم تصميم بمساعدة AI · AI-Assisted Design Concept',
+      objectiveHeading: '١. هدف المشروع',
       objective:
-        'إبراز تكامل الهوية البصرية للعلامة بين المطبوعات والتغليف المادي وتجربة الموقع الإلكتروني التفاعلي في مشروع عرض متكامل.',
-      roleHeading: 'دوري ومساهمتي',
-      roleAndContribution:
-        'تولّيتُ التوجيه الفني، وتصميم الشعار والمونوغرام، وإعداد ١٠ لوحات للتغليف والقوائم والفضاء الداخلي، وتصميم مفهوم الموقع.',
-      approachHeading: 'نهج التصميم والتطوير',
-      designApproach:
-        'موازنة ألوان العاجي والقهوة الدافئة مع شعار سيريفي وشبكة هندسية منظمة تربط المطبوعات بواجهة الويب.',
-      toolsHeading: 'التقنيات والأدوات',
-      technologiesAndTools: ['Brand Identity System', 'Packaging Direction', 'Editorial Print Layout', 'Web Concept'],
+        'استكشاف كيفية ترجمة هوية علامة قهوة مختصة بشكل متماسك عبر أكياس التغليف والأكواب والقوائم المطبوعة والفضاء الداخلي ومفهوم الموقع.',
+      creativeDirectionHeading: '٢. التوجيه الإبداعي والقرارات التصميمية',
+      creativeDirection:
+        'تحديد التوجه البصري بدرجات الإسبريسو الدافئ والعاجي والذهبي الهادئ، وتثبيت الشعار ورمز الهلال عبر نقاط التماس المادية والرقمية.',
+      workflowHeading: '٣. الأدوات وسير العمل بمساعدة AI',
+      workflow:
+        'توليد وانتقاء ١٠ لوحات للتغليف والقوائم والتصميم الداخلي عبر مسار عمل مفاهيمي مدعوم بالذكاء الاصطناعي إلى جانب تصميم مفهوم واجهة الويب.',
+      implementationHeading: '٤. التنفيذ والتحسينات',
+      implementation:
+        'مراجعة وتنقيح المخرجات عبر عدة جولات لضبط تناسق الخطوط وموضع الشعار ونسب التغليف والطابع اللوني في اللوحات العشر.',
+      finalResultHeading: '٥. النتيجة النهائية',
+      finalResult:
+        'دراسة حالة متكاملة من ١٠ لوحات لمفهوم علامة وموقع قهوة مختصة بمساعدة AI (مشروع عرض مفاهيمي وليس عملاً تجارياً لعميل).',
+      toolsHeading: 'الأدوات وسير العمل',
+      technologiesAndTools: [
+        'Art Direction & Curation',
+        'AI-Assisted Visual Concepting',
+        'Packaging & Menu Layout',
+        'Web Concept Showcase',
+      ],
     },
     'brand-identity-concept': {
-      classification: 'concept',
-      classificationLabel: 'مشروع مفاهيمي (Concept Project)',
-      overviewHeading: 'نظرة عامة',
-      overview:
-        'استكشاف متكامل لنظام الهوية البصرية يشمل الشعار والمونوغرام ولوحة الألوان والقرطاسية المطبوعة.',
-      objectiveHeading: 'هدف المشروع',
+      classification: 'ai-assisted',
+      classificationLabel: 'مفهوم تصميم بمساعدة AI · AI-Assisted Design Concept',
+      objectiveHeading: '١. هدف المشروع',
       objective:
-        'توضيح كيفية تطبيق قواعد الهوية البصرية بثبات عبر البطاقات والأختام الدائرية والتغليف الفاخر.',
-      roleHeading: 'دوري ومساهمتي',
-      roleAndContribution:
-        'صمّمتُ المونوغرام والأختام، وضبطتُ لوحة الألوان وتدرج الخطوط، وأعددتُ تطبيقات القرطاسية المطبوعة.',
-      approachHeading: 'نهج التصميم والتطوير',
-      designApproach:
-        'بساطة هندسية وتوازن في المساحات الفارغة يحافظ على وضوح الشعار في الطباعة الدقيقة والشاشات الرقمية.',
-      toolsHeading: 'التقنيات والأدوات',
-      technologiesAndTools: ['Logo & Monogram Systems', 'Typography Guidelines', 'Print Stationery Direction'],
+        'توضيح كيفية الحفاظ على ثبات قواعد الهوية البصرية من الشعار والأختام الدائرية ولوحة الألوان حتى القرطاسية المطبوعة والتغليف.',
+      creativeDirectionHeading: '٢. التوجيه الإبداعي والقرارات التصميمية',
+      creativeDirection:
+        'توجيه هندسة المونوغرام، وقواعد المساحة الفارغة، وخامات الورق العاجي، وتسلسل الخطوط عبر نماذج القرطاسية والتغليف.',
+      workflowHeading: '٣. الأدوات وسير العمل بمساعدة AI',
+      workflow:
+        'استخدام توليد المفاهيم بمساعدة الذكاء الاصطناعي مع الانتقاء والتوجيه الإبداعي الدقيق لبناء لوحات عرض متكاملة للهوية والقرطاسية.',
+      implementationHeading: '٤. التنفيذ والتحسينات',
+      implementation:
+        'مراجعة وضوح الشعار عند تصغيره على البطاقات، ومعايرة تناسق الألوان عبر الأسطح، وتنسيق لوحة الهوية للمعاينة.',
+      finalResultHeading: '٥. النتيجة النهائية',
+      finalResult:
+        'لوحة هوية بصرية منتقاة بمساعدة AI توضّح التوجيه الكامل للقرطاسية والأختام والتغليف.',
+      toolsHeading: 'الأدوات وسير العمل',
+      technologiesAndTools: [
+        'Visual Identity Direction',
+        'AI-Assisted Concept Boards',
+        'Typography & Color Systems',
+      ],
     },
     'graphic-design-concept': {
       classification: 'experimental',
-      classificationLabel: 'تصميم تجريبي (Experimental Design)',
-      overviewHeading: 'نظرة عامة',
-      overview:
-        'دراسة تجريبية للملصقات التحريرية والتكوينات الطباعية والتواصل البصري المعاصر.',
-      objectiveHeading: 'هدف المشروع',
+      classificationLabel: 'تصميم تجريبي · Experimental Design',
+      objectiveHeading: '١. هدف المشروع',
       objective:
-        'اختبار توازن الكتلة والفراغ والتباين الطباعي في تنسيقات الملصقات وتغليف المنتجات والبانرات.',
-      roleHeading: 'دوري ومساهمتي',
-      roleAndContribution:
-        'ابتكرتُ المفاهيم البصرية، وصمّمتُ الملصقات وأغلفة التغليف، وضبطتُ نسب الخطوط داخل كل تكوين.',
-      approachHeading: 'نهج التصميم والتطوير',
-      designApproach:
-        'تدرج بصري واضح وتقليل العناصر الزائدة لإبراز القوة الطباعية وتوازن الصفحة.',
-      toolsHeading: 'التقنيات والأدوات',
-      technologiesAndTools: ['Poster Composition', 'Editorial Typography', 'Print & Packaging Visuals'],
+        'اختبار تباين الأحجام الطباعية، والمساحات البيضاء المقصودة، والتوازن التحريري في تصاميم الملصقات البسيطة وأغلفة التغليف.',
+      creativeDirectionHeading: '٢. التوجيه الإبداعي والقرارات التصميمية',
+      creativeDirection:
+        'إزالة الزخارف الزائدة والتركيز على البنية الهندسية واللمسات الذهبية الهادئة وتوازن الحبر مع الورق.',
+      workflowHeading: '٣. الأدوات وسير العمل بمساعدة AI',
+      workflow:
+        'الدمج بين دراسات الشبكة التحريرية والاستكشاف البصري بمساعدة الذكاء الاصطناعي لتطوير نماذج ملصقات ومطبوعات سريعة.',
+      implementationHeading: '٤. التنفيذ والتحسينات',
+      implementation:
+        'تعديل نسب العناوين إلى الهوامش، وتحسين التباين على الخلفيات الورقية الدافئة، وانتقاء التكوينات الهندسية الأكثر اتزاناً.',
+      finalResultHeading: '٥. النتيجة النهائية',
+      finalResult:
+        'دراسة تصميم جرافيكي تجريبية تبرز الانضباط التحريري وتسلسل الملصقات وتوازن المطبوعات.',
+      toolsHeading: 'الأدوات وسير العمل',
+      technologiesAndTools: [
+        'Editorial Poster Direction',
+        'AI-Assisted Visual Exploration',
+        'Print & Packaging Grids',
+      ],
     },
     'social-media-concept': {
-      classification: 'concept',
-      classificationLabel: 'مشروع مفاهيمي (Concept Project)',
-      overviewHeading: 'نظرة عامة',
-      overview:
-        'نظام تصميم متكامل لمنصات التواصل الاجتماعي يوحد شبكة المنشورات وقوالب القصص والحملات الترويجية.',
-      objectiveHeading: 'هدف المشروع',
+      classification: 'ai-assisted',
+      classificationLabel: 'مفهوم تصميم بمساعدة AI · AI-Assisted Design Concept',
+      objectiveHeading: '١. هدف المشروع',
       objective:
-        'تحقيق اتساق بصري واضح للعلامة التجارية عبر شبكة إنستغرام من ٩ خانات وقوالب القصص والحملات.',
-      roleHeading: 'دوري ومساهمتي',
-      roleAndContribution:
-        'خطّطتُ شبكة المنشورات، وصمّمتُ قوالب القصص والحملات، ونظّمتُ إيقاع المحتوى الشهري.',
-      approachHeading: 'نهج التصميم والتطوير',
-      designApproach:
-        'خطوط واضحة القراءة على الهاتف وتكوينات معيارية مترابطة تحافظ على انسجام الحساب عند التصفح.',
-      toolsHeading: 'التقنيات والأدوات',
-      technologiesAndTools: ['Social Media Systems', 'Campaign Visual Direction', 'Grid Architecture'],
+        'تحقيق اتساق بصري متكرر للعلامة التجارية عبر شبكة إنستغرام من ٩ خانات وقوالب القصص وتصاميم الحملات على الهاتف.',
+      creativeDirectionHeading: '٢. التوجيه الإبداعي والقرارات التصميمية',
+      creativeDirection:
+        'تحديد إيقاع شبكة 9-Grid المعيارية وتأطير العناصر الأساسية وتباين العناوين بحيث تبدو المنشورات المتجاورة كنظام واحد مترابط.',
+      workflowHeading: '٣. الأدوات وسير العمل بمساعدة AI',
+      workflow:
+        'دمج تخطيط حملات التواصل الاجتماعي مع التوليد المفاهيمي بمساعدة الذكاء الاصطناعي وتنسيق القوالب البرمجية لضبط موضع الشعار والألوان.',
+      implementationHeading: '٤. التنفيذ والتحسينات',
+      implementation:
+        'اختبار مقروئية العناوين عند عرضها بمقاسات الهاتف الصغيرة، والتحقق من اتساق الهوامش ونسب الشعار عبر المنشورات والقصص.',
+      finalResultHeading: '٥. النتيجة النهائية',
+      finalResult:
+        'نظام تصميم سوشيال ميديا بمساعدة AI يعرض توجيهاً بصرياً متماسكاً لشبكة المنشورات وقوالب القصص.',
+      toolsHeading: 'الأدوات وسير العمل',
+      technologiesAndTools: [
+        'Social Campaign Direction',
+        '9-Grid Architecture',
+        'AI-Assisted Concept Systems',
+      ],
     },
     'website-design-concept': {
       classification: 'experimental',
-      classificationLabel: 'تصميم تجريبي (Experimental Design)',
-      overviewHeading: 'نظرة عامة',
-      overview:
-        'استكشاف تجريبي لواجهات المواقع الحديثة على سطح المكتب والهاتف مع التركيز على وضوح تجربة المستخدم.',
-      objectiveHeading: 'هدف المشروع',
+      classificationLabel: 'تصميم تجريبي · Experimental Design',
+      objectiveHeading: '١. هدف المشروع',
       objective:
-        'تحسين إيقاع الأقسام وقراءة المحتوى وتسلسل التنقل بين شاشات سطح المكتب والهاتف دون تعقيد بصري.',
-      roleHeading: 'دوري ومساهمتي',
-      roleAndContribution:
-        'درستُ تخطيط الواجهات، وصمّمتُ الشبكة المتجاوبة لسطح المكتب والهاتف، ورتّبتُ تسلسل المكونات.',
-      approachHeading: 'نهج التصميم والتطوير',
-      designApproach:
-        'سطوح محايدة هادئة وتباين مقروء مع نقاط توقف واضحة تنقل المحتوى بسلاسة إلى عمود الهاتف.',
-      toolsHeading: 'التقنيات والأدوات',
-      technologiesAndTools: ['Website UI Design', 'Responsive Grid Systems', 'Design Tokens'],
+        'صقل إيقاع الأقسام وقراءة نصوص الويب وتسلسل التنقل الواضح بين شاشات سطح المكتب الواسعة وشاشات الهاتف المدمجة.',
+      creativeDirectionHeading: '٢. التوجيه الإبداعي والقرارات التصميمية',
+      creativeDirection:
+        'اعتماد أسطح محايدة هادئة ومساحات تنفس رأسية سخية ونقاط ارتكاز بصرية واضحة لتسهيل التصفح السريع.',
+      workflowHeading: '٣. الأدوات وسير العمل بمساعدة AI',
+      workflow:
+        'استكشاف تخطيطات متعددة القياسات باستخدام أنظمة الشبكات المتجاوبة ورموز التصميم والنمذجة الأولية بمساعدة AI.',
+      implementationHeading: '٤. التنفيذ والتحسينات',
+      implementation:
+        'معايرة انتقالات الشبكة بين سطح المكتب والهاتف، ومراجعة تباين القراءة، وتبسيط عناصر التحكم للحفاظ على نظافة الواجهة.',
+      finalResultHeading: '٥. النتيجة النهائية',
+      finalResult:
+        'مفهوم تجريبي لهندسة واجهات الويب يوضّح انضباط المسافات والتباين وتكافؤ التخطيط عبر الأجهزة.',
+      toolsHeading: 'الأدوات وسير العمل',
+      technologiesAndTools: [
+        'UI/UX Architecture',
+        'Responsive Grid Tokens',
+        'AI-Assisted Prototyping',
+      ],
     },
   },
 };
@@ -1007,40 +1301,133 @@ export const PORTFOLIO_SECTION_HEADERS: Record<
   }
 > = {
   ku: {
-    graphicTitle: 'پۆرتفۆلیۆی دیزاینی گرافیک — ٥٠ دیزاین',
+    graphicTitle: 'پۆرتفۆلیۆی دیزاینی گرافیک — ٥٠ نموونەی کۆنسێپت',
     graphicSubtitle:
-      '٥٠ کۆنسێپت و نموونەی پۆرتفۆلیۆی دیزاینی گرافیکی جیاواز لە بواری ناسنامەی براند، چاپەمەنی، پاکێجینگ و هێمای بینراو بە لۆگۆی فەرمیی BASLUNE.',
-    socialTitle: 'پۆرتفۆلیۆی دیزاینی سۆشیال میدیا — ٥٠ دیزاین',
+      '٥٠ نموونەی دیزاینی گرافیک کە لە ڕێگەی ئاڕاستەکردنی هونەری، کۆنسێپتسازی AI-Assisted و پێکهاتەی کۆدکراو پەرەیان پێدراوە — بە پاراستنی تەواوی لۆگۆی فەرمیی BASLUNE.',
+    socialTitle: 'پۆرتفۆلیۆی دیزاینی سۆشیال میدیا — ٥٠ نموونەی کۆنسێپت',
     socialSubtitle:
-      '٥٠ کۆنسێپت و نموونەی دیزاینی سۆشیال میدیا و کەمپەینی بانگەشەیی بۆ بوارە جیاوازەکان بە ناسنامەی ڕەسەنی BASLUNE.',
-    exploreAllGraphic: 'کردنەوەی هەموو ٥٠ دیزاینی گرافیک',
-    exploreAllSocial: 'کردنەوەی هەموو ٥٠ دیزاینی سۆشیال میدیا',
+      '٥٠ کۆنسێپتی دیزاینی سۆشیال میدیا و کەمپەین کە بە ڕەوتی AI-Assisted و ڕێکخستنی تایپۆگرافی و گرید ئامادەکراون و بە لۆگۆی فەرمیی BASLUNE پێشکەش کراون.',
+    exploreAllGraphic: 'کردنەوەی هەموو ٥٠ نموونەی گرافیک',
+    exploreAllSocial: 'کردنەوەی هەموو ٥٠ نموونەی سۆشیال میدیا',
     beforeAfterToggleShow: 'بینینی بەراوردی پێش و پاش',
     beforeAfterToggleHide: 'داخستنی پێش و پاش',
   },
   en: {
-    graphicTitle: 'Graphic Design Portfolio — 50 Designs',
+    graphicTitle: 'Graphic Design Portfolio — 50 Concept Works',
     graphicSubtitle:
-      '50 unique studio graphic design concepts spanning brand identity, print layouts, packaging, signage, and merchandise anchored by the official BASLUNE logo.',
-    socialTitle: 'Social Media Design Portfolio — 50 Designs',
+      '50 graphic design concepts produced through art direction, AI-assisted visual exploration, and coded composition templates — each anchored by the unmodified official BASLUNE logo.',
+    socialTitle: 'Social Media Design Portfolio — 50 Concept Works',
     socialSubtitle:
-      '50 distinct studio social media design concepts spanning launches, dining, tech, lifestyle, and editorial stories featuring the official BASLUNE mark.',
-    exploreAllGraphic: 'Explore All 50 Graphic Designs',
-    exploreAllSocial: 'Explore All 50 Social Media Designs',
+      '50 social media campaign and feed concepts created using AI-assisted visual direction and structured layout templates featuring the unmodified official BASLUNE mark.',
+    exploreAllGraphic: 'Explore All 50 Graphic Concepts',
+    exploreAllSocial: 'Explore All 50 Social Media Concepts',
     beforeAfterToggleShow: 'View Before & After Comparison',
     beforeAfterToggleHide: 'Hide Before & After',
   },
   ar: {
-    graphicTitle: 'معرض التصميم الجرافيكي — ٥٠ تصميماً',
+    graphicTitle: 'معرض التصميم الجرافيكي — ٥٠ عملاً مفاهيمياً',
     graphicSubtitle:
-      '٥٠ مفهوماً وعملاً جرافيكياً متنوعاً من أعمال الاستوديو في الهوية التجارية والمطبوعات والتغليف واللافتات باستخدام شعار BASLUNE الرسمي.',
-    socialTitle: 'معرض تصميم السوشيال ميديا — ٥٠ تصميماً',
+      '٥٠ مفهوماً للتصميم الجرافيكي أُنتجت عبر التوجيه الفني والاستكشاف البصري بمساعدة الذكاء الاصطناعي وقوالب التكوين البرمجية — مع الحفاظ التام على شعار BASLUNE الرسمي.',
+    socialTitle: 'معرض تصميم السوشيال ميديا — ٥٠ عملاً مفاهيمياً',
     socialSubtitle:
-      '٥٠ مفهوماً وتصميماً متنوعاً لمنصات التواصل الاجتماعي والحملات الترويجية من أعمال الاستوديو مع الحفاظ على شعار BASLUNE الأصلي.',
-    exploreAllGraphic: 'استعراض الـ ٥٠ تصميماً جرافيكياً',
-    exploreAllSocial: 'استعراض الـ ٥٠ تصميماً للسوشيال ميديا',
+      '٥٠ مفهوماً لحملات ومنشورات التواصل الاجتماعي أُعدّت بمساعدة الذكاء الاصطناعي وتنسيقات الشبكة المعيارية باستخدام شعار BASLUNE الأصلي دون تعديل.',
+    exploreAllGraphic: 'استعراض الـ ٥٠ مفهوماً جرافيكياً',
+    exploreAllSocial: 'استعراض الـ ٥٠ مفهوماً للسوشيال ميديا',
     beforeAfterToggleShow: 'عرض مقارنة قبل وبعد',
     beforeAfterToggleHide: 'إخفاء مقارنة قبل وبعد',
+  },
+};
+
+export const OPPORTUNITIES_COPY: Record<SiteLanguage, OpportunitiesCopy> = {
+  ku: {
+    kicker: 'دەرفەتی کار و هاوبەشی',
+    title: 'ئامادەی کار و دەرفەتی نوێ',
+    subtitle:
+      'ئامادەم بۆ بەشداریکردن لە تیمە تەکنیکی و داهێنەرەکان، جێبەجێکردنی پڕۆژەی سەربەخۆ، یان هاوبەشیی دروستکردنی بەرهەمی دیجیتاڵی.',
+    items: [
+      {
+        id: 'full-time',
+        index: '01',
+        title: 'کاری فول-تایم (Full-Time)',
+        detail:
+          'ڕۆڵی دیزاینەری دیجیتاڵی، دیزاینەری گرافیک، UI/UX، یان گەشەپێدەری وێب بە یارمەتیی AI.',
+      },
+      {
+        id: 'freelance',
+        index: '02',
+        title: 'پڕۆژەی فریلانس',
+        detail:
+          'پڕۆژەی دیاریکراوی وێبسایت، ڕووکاری UI/UX، کەمپەینی بینراو و براندسازی بە پەیوەندیی ڕوون.',
+      },
+      {
+        id: 'collaboration',
+        index: '03',
+        title: 'هاوبەشیی داهێنەرانە و تەکنیکی',
+        detail:
+          'کارکردنی هاوبەش لەگەڵ ستۆدیۆکان، کۆمپانیاکان و گەشەپێدەران لە قۆناغی بیرۆکەوە تا تاقیکردنەوە.',
+      },
+    ],
+    contactCta: 'پەیوەندی',
+  },
+  en: {
+    kicker: 'Availability & Work',
+    title: 'Available for Opportunities',
+    subtitle:
+      'Open to joining design and web engineering teams, taking on focused project scopes, and building practical digital work together.',
+    items: [
+      {
+        id: 'full-time',
+        index: '01',
+        title: 'Full-time employment',
+        detail:
+          'Open to Graphic Design, Digital Design, UI/UX, and AI-Assisted Frontend Web Developer roles.',
+      },
+      {
+        id: 'freelance',
+        index: '02',
+        title: 'Freelance projects',
+        detail:
+          'Focused engagements for websites, responsive UI/UX systems, visual identity boards, and social campaign direction.',
+      },
+      {
+        id: 'collaboration',
+        index: '03',
+        title: 'Creative and technical collaboration',
+        detail:
+          'Partnering with agencies, studios, and founders across direction, prototyping, testing, and refinement.',
+      },
+    ],
+    contactCta: 'Contact',
+  },
+  ar: {
+    kicker: 'العمل والتعاون',
+    title: 'متاح لفرص العمل والتعاون',
+    subtitle:
+      'مستعد للانضمام إلى الفرق الإبداعية والتقنية، أو تنفيذ مشاريع مستقلة واضحة النطاق، أو التعاون في تطوير منتجات رقمية متقنة.',
+    items: [
+      {
+        id: 'full-time',
+        index: '01',
+        title: 'العمل بدوام كامل',
+        detail:
+          'أدوار التصميم الجرافيكي، التصميم الرقمي، UI/UX، أو تطوير الويب بمساعدة الذكاء الاصطناعي.',
+      },
+      {
+        id: 'freelance',
+        index: '02',
+        title: 'مشاريع العمل الحر',
+        detail:
+          'تنفيذ مواقع الويب المتجاوبة، وأنظمة UI/UX، ولوحات الهوية البصرية، وتوجيه حملات التواصل الاجتماعي.',
+      },
+      {
+        id: 'collaboration',
+        index: '03',
+        title: 'التعاون الإبداعي والتقني',
+        detail:
+          'شراكة عملية مع الاستوديوهات والشركات والمؤسسين من مرحلة التوجيه والنماذج الأولية حتى الاختبار والتسليم.',
+      },
+    ],
+    contactCta: 'تواصل معي',
   },
 };
 
@@ -1052,18 +1439,18 @@ export const CONTACT_UPGRADE_COPY: Record<
   }
 > = {
   ku: {
-    heading: 'با پێکەوە کار بکەین',
+    heading: 'پەیوەندیی ڕاستەوخۆ',
     subtitle:
-      'بۆ پڕۆژەی دیزاین و گەشەپێدانی وێب، هاوبەشیی تەکنیکی لەگەڵ کۆمپانیاکان، یان دەرفەتی کارکردن، لە ڕێگەی کەناڵە فەرمییەکانەوە پەیوەندی بکە.',
+      'بۆ دەرفەتی کار (Full-Time)، پڕۆژەی فریلانس یان هاوبەشیی داهێنەرانە و تەکنیکی، ڕاستەوخۆ لە ڕێگەی ئەم کەناڵانەوە پەیوەندیم پێوە بکە.',
   },
   en: {
-    heading: "Let's Work Together",
+    heading: 'Direct Contact',
     subtitle:
-      'For company collaborations, brand design, web engineering inquiries, or project discussions, reach out directly through any verified channel below.',
+      'For full-time roles, freelance inquiries, or creative and technical collaborations with Abdulbasit Shwan Karem, reach out via any verified channel below.',
   },
   ar: {
-    heading: 'لنعمل معاً',
+    heading: 'التواصل المباشر',
     subtitle:
-      'للتعاون مع الشركات أو مشاريع التصميم وتطوير الويب أو فرص العمل، يمكنكم التواصل مباشرة عبر القنوات الرسمية أدناه.',
+      'لفرص التوظيف بدوام كامل، أو مشاريع العمل الحر، أو التعاون الإبداعي والتقني مع عبدالباسط شوان كريم، يمكنكم التواصل مباشرة عبر القنوات الموثقة أدناه.',
   },
 };

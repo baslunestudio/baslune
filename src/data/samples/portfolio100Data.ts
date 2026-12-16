@@ -2471,14 +2471,14 @@ export interface Portfolio100Copy {
 
 export const PORTFOLIO_100_COPY: Record<SiteLanguage, Portfolio100Copy> = {
   ku: {
-    collectionTitle: 'کۆمەڵەی ١٠٠ دیزاینی BASLUNE',
+    collectionTitle: 'کۆمەڵەی ١٠٠ کۆنسێپتی دیزاینی BASLUNE',
     collectionSubtitle:
-      '٥٠ کۆنسێپت و نموونەی پۆرتفۆلیۆی دیزاینی گرافیک و ٥٠ دیزاینی سۆشیال میدیا — هەریەک بە بابەت و شێواز و پێکهاتەیەکی تایبەت و لۆگۆی فەرمیی ڕەسەنی BASLUNE.',
+      '٥٠ کۆنسێپتی دیزاینی گرافیک و ٥٠ کۆنسێپتی سۆشیال میدیا — بە ڕەوتی AI-Assisted، قاڵبی کۆدکراو و ئاڕاستەکردنی هونەری بە لۆگۆی فەرمیی BASLUNE دروستکراون.',
     officialLogoNote:
-      'لۆگۆی ئەسڵی و فەرمیی BASLUNE بێ هیچ دەستکارییەک و بە پاراستنی شێوە، ڕەنگ و پێوانەکانی لە هەموو ١٠٠ دیزاینەکەدا بەکارهێنراوە.',
+      'لۆگۆی ڕەسەن و فەرمیی BASLUNE بێ هیچ گۆڕانکاری و کێشانەوە، بە هاوسەنگیی ئەندازەیی لە هەموو ١٠٠ کۆنسێپتەکەدا پارێزراوە.',
     officialLogoBadge: 'ناسنامەی فەرمیی براند',
     tabs: {
-      all100: 'هەموو ١٠٠ دیزاینەکە',
+      all100: 'هەموو ١٠٠ کۆنسێپتەکە',
       graphic50: '٥٠ دیزاینی گرافیک',
       social50: '٥٠ دیزاینی سۆشیال میدیا',
     },
@@ -2529,14 +2529,14 @@ export const PORTFOLIO_100_COPY: Record<SiteLanguage, Portfolio100Copy> = {
     },
   },
   en: {
-    collectionTitle: 'BASLUNE 100-Design Studio Collection',
+    collectionTitle: 'BASLUNE 100-Design Concept Collection',
     collectionSubtitle:
-      '50 unique studio graphic design concepts and 50 unique social media showcase works — every piece individually art-directed with the exact official BASLUNE logo.',
+      '50 graphic design concepts and 50 social media design concepts created through art direction, AI-assisted visual exploration, and coded composition templates featuring the unmodified official BASLUNE logo.',
     officialLogoNote:
-      'The original BASLUNE logo asset is preserved with zero alteration, redrawing, or distortion and integrated proportionally across all 100 designs.',
+      'The original BASLUNE logo asset is preserved with zero alteration, redrawing, or distortion and integrated proportionally across all 100 concept designs.',
     officialLogoBadge: 'Official Brand Reference',
     tabs: {
-      all100: 'All 100 Designs',
+      all100: 'All 100 Concepts',
       graphic50: '50 Graphic Design',
       social50: '50 Social Media',
     },
@@ -2587,14 +2587,14 @@ export const PORTFOLIO_100_COPY: Record<SiteLanguage, Portfolio100Copy> = {
     },
   },
   ar: {
-    collectionTitle: 'مجموعة الـ ١٠٠ تصميم الرسمية من BASLUNE',
+    collectionTitle: 'مجموعة الـ ١٠٠ مفهوم تصميمي من BASLUNE',
     collectionSubtitle:
-      '٥٠ مفهوماً وتصميماً جرافيكياً و٥٠ تصميماً للسوشيال ميديا من أعمال الاستوديو — كل تصميم فريد بمفهومه وتخطيطه وأسلوبه مع دمج الشعار الرسمي الأصلي لـ BASLUNE.',
+      '٥٠ مفهوماً للتصميم الجرافيكي و٥٠ مفهوماً للسوشيال ميديا أُعدّت عبر التوجيه الفني والاستكشاف البصري بمساعدة الذكاء الاصطناعي وقوالب التكوين البرمجية مع شعار BASLUNE الرسمي.',
     officialLogoNote:
-      'تم الحفاظ على الشعار الأصلي المرفق دون أي تعديل أو إعادة رسم أو تشويه، وتوظيفه بتناسب مدروس في جميع التصاميم الـ ١٠٠.',
+      'تم الحفاظ على الشعار الأصلي المرفق دون أي تعديل أو إعادة رسم أو تشويه، وتوظيفه بتناسب مدروس في جميع المفاهيم الـ ١٠٠.',
     officialLogoBadge: 'المرجع الرسمي للعلامة',
     tabs: {
-      all100: 'كل التصاميم (١٠٠)',
+      all100: 'كل المفاهيم (١٠٠)',
       graphic50: '٥٠ تصميم جرافيك',
       social50: '٥٠ تصميم سوشيال ميديا',
     },

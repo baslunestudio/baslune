@@ -10,32 +10,39 @@ interface HeroSectionProps {
 const HERO_COPY: Record<
   SiteLanguage,
   {
-    studioLabel: string;
-    headline: string;
-    description: string;
+    primaryName: string;
+    latinName?: string;
+    roleTitle: string;
+    founderLine: string;
+    intro: string;
     primaryCta: string;
   }
 > = {
   ku: {
-    studioLabel: 'ستۆدیۆی BASLUNE',
-    headline: 'تەکنەلۆژیای داهاتوو، بە ئەندازیاریی زیرەک و دیزاینی ورد.',
-    description:
-      'چارەسەری دیجیتاڵی، وێبسایت، ئەپڵیکەیشن و سیستەمە زیرەکەکان بۆ گەشەی کاروبار.',
-    primaryCta: 'بینینی کارەکانمان',
+    primaryName: 'عبدالباسط شوان کریم',
+    latinName: 'Abdulbasit Shwan Karem',
+    roleTitle: 'دیزاینەری دیجیتاڵی و گەشەپێدەری وێب بە یارمەتیی AI',
+    founderLine: 'دامەزرێنەر — ستۆدیۆی BASLUNE · Digital Designer & AI-Assisted Web Developer',
+    intro:
+      'پڕۆژە دیجیتاڵییەکان لە ئاڕاستەکردنی داهێنەرانە و بڕیارەکانی دیزاینەوە تا ڕەوتی AI-Assisted، جێبەجێکردن، تاقیکردنەوە و وردکردنەوەی کۆتایی پەرەپێدەدەم.',
+    primaryCta: 'بینینی پڕۆژەکان',
   },
   en: {
-    studioLabel: 'BASLUNE STUDIO',
-    headline: 'Future technology, shaped with smart engineering and precise design.',
-    description:
-      'Digital solutions, websites, applications, and intelligent systems built for business growth.',
-    primaryCta: 'View Our Work',
+    primaryName: 'Abdulbasit Shwan Karem',
+    roleTitle: 'Digital Designer & AI-Assisted Web Developer',
+    founderLine: 'Founder — BASLUNE Studio',
+    intro:
+      'I develop digital projects through creative direction, deliberate design decisions, AI-assisted workflows, frontend implementation, testing, and iterative refinement.',
+    primaryCta: 'View Selected Work',
   },
   ar: {
-    studioLabel: 'استوديو BASLUNE',
-    headline: 'تكنولوجيا المستقبل، بهندسة ذكية وتصميم دقيق.',
-    description:
-      'حلول رقمية ومواقع وتطبيقات وأنظمة ذكية مصممة لنمو الأعمال.',
-    primaryCta: 'عرض أعمالنا',
+    primaryName: 'عبدالباسط شوان كريم',
+    latinName: 'Abdulbasit Shwan Karem',
+    roleTitle: 'مصمم رقمي ومطور ويب بمساعدة الذكاء الاصطناعي',
+    founderLine: 'المؤسس — استوديو BASLUNE · Digital Designer & AI-Assisted Web Developer',
+    intro:
+      'أطوّر المشاريع الرقمية عبر التوجيه الإبداعي والقرارات التصميمية وسير العمل المدعوم بالذكاء الاصطناعي والتنفيذ والاختبار والتحسين المستمر.',
+    primaryCta: 'استعراض الأعمال',
   },
 };
 
@@ -48,12 +55,12 @@ export function HeroSection({ language }: HeroSectionProps) {
   return (
     <section
       id="top"
-      className="relative overflow-hidden py-14 sm:py-20 lg:flex lg:min-h-[calc(100svh-4.25rem)] lg:items-center"
+      className="relative overflow-hidden py-12 sm:py-16 lg:flex lg:min-h-[calc(100svh-4.5rem)] lg:items-center"
       style={{ backgroundColor: 'var(--band-hero)' }}
     >
-      <div className="relative z-10 mx-auto w-full max-w-[1200px] px-4 sm:px-8">
-        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14">
-          {/* Editorial Copy + Single Primary Action */}
+      <div className="relative z-10 mx-auto w-full max-w-[1140px] px-4 sm:px-8">
+        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
+          {/* Personal Portfolio Identity + Concise Intro */}
           <motion.div
             initial={
               prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 12 }
@@ -62,39 +69,58 @@ export function HeroSection({ language }: HeroSectionProps) {
             transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
             className="flex flex-col items-center text-center lg:col-span-7 lg:items-start lg:text-start"
           >
-            <span
-              className={`text-xs font-bold tracking-[0.14em] ${
+            <p
+              className={`text-xs font-bold tracking-[0.08em] ${
                 language === 'en' ? 'font-ltr uppercase' : 'font-rtl'
               }`}
               style={{ color: 'var(--accent-primary)' }}
             >
-              {copy.studioLabel}
-            </span>
+              {copy.founderLine}
+            </p>
 
             <h1
               className={`mt-3 text-balance font-extrabold ${
                 language === 'en'
-                  ? 'text-[clamp(2.1rem,4.2vw,3.65rem)] leading-[1.1] tracking-[-0.03em]'
-                  : 'text-[clamp(1.9rem,3.8vw,3.1rem)] leading-[1.3]'
+                  ? 'text-[clamp(2.25rem,4.5vw,3.75rem)] leading-[1.06] tracking-[-0.03em]'
+                  : 'text-[clamp(2rem,4vw,3.15rem)] leading-[1.22]'
               }`}
               style={{ color: 'var(--ink-primary)' }}
             >
-              {copy.headline}
+              {copy.primaryName}
             </h1>
 
+            {copy.latinName && (
+              <p
+                dir="ltr"
+                className="font-ltr mt-1.5 text-sm font-semibold tracking-[0.06em] sm:text-base [unicode-bidi:isolate]"
+                style={{ color: 'var(--ink-muted)' }}
+              >
+                {copy.latinName}
+              </p>
+            )}
+
             <p
-              className={`mt-4 max-w-[520px] text-base sm:text-lg ${
-                language === 'en' ? 'leading-[1.68]' : 'leading-[1.88]'
+              className={`mt-3 text-base font-bold sm:text-xl ${
+                language === 'en' ? 'leading-[1.35]' : 'leading-[1.55]'
+              }`}
+              style={{ color: 'var(--ink-primary)' }}
+            >
+              {copy.roleTitle}
+            </p>
+
+            <p
+              className={`mt-3 max-w-[540px] text-sm sm:text-base ${
+                language === 'en' ? 'leading-[1.68]' : 'leading-[1.86]'
               }`}
               style={{ color: 'var(--ink-secondary)' }}
             >
-              {copy.description}
+              {copy.intro}
             </p>
 
-            <div className="mt-8">
+            <div className="mt-7">
               <a
                 href="#work"
-                className="studio-btn group inline-flex min-h-[48px] items-center justify-center gap-2.5 whitespace-nowrap rounded-full px-7 py-3 text-sm font-extrabold tracking-wide focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-primary)]"
+                className="studio-btn group inline-flex min-h-[46px] items-center justify-center gap-2.5 whitespace-nowrap rounded-full px-7 py-2.5 text-sm font-extrabold tracking-wide focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-primary)]"
                 style={{
                   backgroundColor: 'var(--accent-primary)',
                   color: 'var(--accent-primary-ink)',
@@ -114,7 +140,7 @@ export function HeroSection({ language }: HeroSectionProps) {
             </div>
           </motion.div>
 
-          {/* Emblem Stage */}
+          {/* Official Unmodified BASLUNE Emblem Stage */}
           <motion.div
             initial={
               prefersReducedMotion
@@ -126,7 +152,7 @@ export function HeroSection({ language }: HeroSectionProps) {
             className="flex items-center justify-center lg:col-span-5"
           >
             <div
-              className="group relative flex w-full max-w-[420px] items-center justify-center overflow-hidden rounded-[2.25rem] border p-8 sm:p-10"
+              className="group relative flex w-full max-w-[400px] items-center justify-center overflow-hidden rounded-[2.25rem] border p-8 sm:p-10"
               style={{
                 borderColor: 'var(--border-hairline)',
                 backgroundColor: 'var(--bg-surface)',

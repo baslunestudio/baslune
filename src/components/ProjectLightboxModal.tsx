@@ -84,28 +84,14 @@ export function ProjectLightboxModal({
     setActiveIndex((prev) => (prev + 1) % slides.length);
   };
 
-  const classificationStyles = {
-    completed: {
-      bg: 'var(--sage-surface)',
-      color: 'var(--sage-surface-ink)',
-      border: 'var(--border-accent)',
-      dot: 'var(--accent-primary)',
-    },
-    concept: {
-      bg: 'var(--cream-surface)',
-      color: 'var(--cream-surface-ink)',
-      border: 'var(--border-strong)',
-      dot: 'var(--ink-secondary)',
-    },
-    experimental: {
-      bg: 'var(--accent-coral-wash)',
-      color: 'var(--accent-coral)',
-      border: 'rgba(181, 77, 62, 0.35)',
-      dot: 'var(--accent-coral)',
-    },
+  const classificationColors = {
+    completed: 'var(--accent-primary)',
+    concept: 'var(--ink-secondary)',
+    'ai-assisted': 'var(--pastel-lavender-ink)',
+    experimental: 'var(--accent-coral)',
   } as const;
-  const activeClsStyle =
-    classificationStyles[caseStudy?.classification ?? 'concept'];
+  const activeClsColor =
+    classificationColors[caseStudy?.classification ?? 'concept'];
 
   return (
     <div
@@ -148,21 +134,17 @@ export function ProjectLightboxModal({
                 {project.category}
               </span>
               {caseStudy && (
-                <span
-                  className="inline-flex items-center gap-1.5 rounded-md border px-2 py-0.5 text-[11px] font-bold"
-                  style={{
-                    backgroundColor: activeClsStyle.bg,
-                    color: activeClsStyle.color,
-                    borderColor: activeClsStyle.border,
-                  }}
-                >
+                <>
+                  <span aria-hidden="true" style={{ color: 'var(--border-accent)' }}>
+                    ·
+                  </span>
                   <span
-                    aria-hidden="true"
-                    className="h-1.5 w-1.5 shrink-0 rounded-full"
-                    style={{ backgroundColor: activeClsStyle.dot }}
-                  />
-                  <span>{caseStudy.classificationLabel}</span>
-                </span>
+                    className="text-[11px] font-bold"
+                    style={{ color: activeClsColor }}
+                  >
+                    {caseStudy.classificationLabel}
+                  </span>
+                </>
               )}
             </div>
             <h3
@@ -363,89 +345,125 @@ export function ProjectLightboxModal({
           {/* Right Case Study Info Column */}
           <div className="flex flex-col justify-between gap-6 lg:col-span-5">
             <div className="space-y-4">
-              {/* Project Overview */}
-              <div>
-                <h4
-                  className="text-xs font-bold"
-                  style={{ color: 'var(--accent-primary)' }}
-                >
-                  {caseStudy?.overviewHeading ?? modalCopy.overviewHeading}
-                </h4>
-                <p
-                  className={`mt-1.5 text-sm ${
-                    isEnglish ? 'leading-[1.7]' : 'leading-[1.88]'
-                  }`}
-                  style={{ color: 'var(--ink-secondary)' }}
-                >
-                  {caseStudy?.overview ?? project.description}
-                </p>
-              </div>
+              {caseStudy ? (
+                <>
+                  {/* 1. Project Objective */}
+                  <div>
+                    <h4
+                      className="text-xs font-bold"
+                      style={{ color: 'var(--accent-primary)' }}
+                    >
+                      {caseStudy.objectiveHeading}
+                    </h4>
+                    <p
+                      className={`mt-1.5 text-xs sm:text-[13px] ${
+                        isEnglish ? 'leading-[1.68]' : 'leading-[1.85]'
+                      }`}
+                      style={{ color: 'var(--ink-secondary)' }}
+                    >
+                      {caseStudy.objective}
+                    </p>
+                  </div>
 
-              {/* Objective */}
-              {caseStudy?.objective && (
-                <div
-                  className="border-t pt-3.5"
-                  style={{ borderColor: 'var(--border-hairline)' }}
-                >
+                  {/* 2. Creative Direction & Decisions */}
+                  <div
+                    className="border-t pt-3.5"
+                    style={{ borderColor: 'var(--border-hairline)' }}
+                  >
+                    <h4
+                      className="text-xs font-bold"
+                      style={{ color: 'var(--ink-primary)' }}
+                    >
+                      {caseStudy.creativeDirectionHeading}
+                    </h4>
+                    <p
+                      className={`mt-1.5 text-xs sm:text-[13px] ${
+                        isEnglish ? 'leading-[1.68]' : 'leading-[1.85]'
+                      }`}
+                      style={{ color: 'var(--ink-secondary)' }}
+                    >
+                      {caseStudy.creativeDirection}
+                    </p>
+                  </div>
+
+                  {/* 3. Tools & AI-Assisted Workflow */}
+                  <div
+                    className="border-t pt-3.5"
+                    style={{ borderColor: 'var(--border-hairline)' }}
+                  >
+                    <h4
+                      className="text-xs font-bold"
+                      style={{ color: 'var(--ink-primary)' }}
+                    >
+                      {caseStudy.workflowHeading}
+                    </h4>
+                    <p
+                      className={`mt-1.5 text-xs sm:text-[13px] ${
+                        isEnglish ? 'leading-[1.68]' : 'leading-[1.85]'
+                      }`}
+                      style={{ color: 'var(--ink-secondary)' }}
+                    >
+                      {caseStudy.workflow}
+                    </p>
+                  </div>
+
+                  {/* 4. Implementation & Refinements */}
+                  <div
+                    className="border-t pt-3.5"
+                    style={{ borderColor: 'var(--border-hairline)' }}
+                  >
+                    <h4
+                      className="text-xs font-bold"
+                      style={{ color: 'var(--ink-primary)' }}
+                    >
+                      {caseStudy.implementationHeading}
+                    </h4>
+                    <p
+                      className={`mt-1.5 text-xs sm:text-[13px] ${
+                        isEnglish ? 'leading-[1.68]' : 'leading-[1.85]'
+                      }`}
+                      style={{ color: 'var(--ink-secondary)' }}
+                    >
+                      {caseStudy.implementation}
+                    </p>
+                  </div>
+
+                  {/* 5. Final Result */}
+                  <div
+                    className="border-t pt-3.5"
+                    style={{ borderColor: 'var(--border-hairline)' }}
+                  >
+                    <h4
+                      className="text-xs font-bold"
+                      style={{ color: 'var(--ink-primary)' }}
+                    >
+                      {caseStudy.finalResultHeading}
+                    </h4>
+                    <p
+                      className={`mt-1.5 text-xs sm:text-[13px] ${
+                        isEnglish ? 'leading-[1.68]' : 'leading-[1.85]'
+                      }`}
+                      style={{ color: 'var(--ink-secondary)' }}
+                    >
+                      {caseStudy.finalResult}
+                    </p>
+                  </div>
+                </>
+              ) : (
+                <div>
                   <h4
                     className="text-xs font-bold"
-                    style={{ color: 'var(--ink-primary)' }}
+                    style={{ color: 'var(--accent-primary)' }}
                   >
-                    {caseStudy.objectiveHeading}
+                    {modalCopy.overviewHeading}
                   </h4>
                   <p
-                    className={`mt-1.5 text-xs sm:text-[13px] ${
-                      isEnglish ? 'leading-[1.68]' : 'leading-[1.85]'
+                    className={`mt-1.5 text-sm ${
+                      isEnglish ? 'leading-[1.7]' : 'leading-[1.88]'
                     }`}
                     style={{ color: 'var(--ink-secondary)' }}
                   >
-                    {caseStudy.objective}
-                  </p>
-                </div>
-              )}
-
-              {/* Role & Contribution */}
-              {caseStudy?.roleAndContribution && (
-                <div
-                  className="border-t pt-3.5"
-                  style={{ borderColor: 'var(--border-hairline)' }}
-                >
-                  <h4
-                    className="text-xs font-bold"
-                    style={{ color: 'var(--ink-primary)' }}
-                  >
-                    {caseStudy.roleHeading}
-                  </h4>
-                  <p
-                    className={`mt-1.5 text-xs sm:text-[13px] ${
-                      isEnglish ? 'leading-[1.68]' : 'leading-[1.85]'
-                    }`}
-                    style={{ color: 'var(--ink-secondary)' }}
-                  >
-                    {caseStudy.roleAndContribution}
-                  </p>
-                </div>
-              )}
-
-              {/* Design Approach */}
-              {caseStudy?.designApproach && (
-                <div
-                  className="border-t pt-3.5"
-                  style={{ borderColor: 'var(--border-hairline)' }}
-                >
-                  <h4
-                    className="text-xs font-bold"
-                    style={{ color: 'var(--ink-primary)' }}
-                  >
-                    {caseStudy.approachHeading}
-                  </h4>
-                  <p
-                    className={`mt-1.5 text-xs sm:text-[13px] ${
-                      isEnglish ? 'leading-[1.68]' : 'leading-[1.85]'
-                    }`}
-                    style={{ color: 'var(--ink-secondary)' }}
-                  >
-                    {caseStudy.designApproach}
+                    {project.description}
                   </p>
                 </div>
               )}

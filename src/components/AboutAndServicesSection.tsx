@@ -24,16 +24,16 @@ const SECTION_COPY: Record<
   }
 > = {
   ku: {
-    mainHeading: 'BASLUNE — ئێمە و خزمەتگوزارییەکانمان',
-    servicesHeading: 'خزمەتگوزارییەکانمان',
+    mainHeading: 'ڕێبازی کار و بوارەکانی ستۆدیۆی BASLUNE',
+    servicesHeading: 'بوارەکانی کارکردن',
   },
   en: {
-    mainHeading: 'BASLUNE — About & Services',
-    servicesHeading: 'Our Services',
+    mainHeading: 'Workflow & Practice — BASLUNE Studio',
+    servicesHeading: 'Focus Areas',
   },
   ar: {
-    mainHeading: 'BASLUNE — من نحن وخدماتنا',
-    servicesHeading: 'خدماتنا',
+    mainHeading: 'منهجية العمل ومجالات BASLUNE Studio',
+    servicesHeading: 'مجالات التركيز',
   },
 };
 

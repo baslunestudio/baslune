@@ -1,4 +1,4 @@
-import { Cpu, Layers, Palette, Share2 } from 'lucide-react';
+import { Code2, Cpu, Layers, Palette, Share2 } from 'lucide-react';
 import { motion, useReducedMotion } from 'motion/react';
 import { SiteLanguage } from '../data/siteContent';
 import {
@@ -13,8 +13,9 @@ interface SkillsSectionProps {
 const CATEGORY_ICONS: Record<SkillCategoryItem['id'], typeof Palette> = {
   'graphic-design': Palette,
   'social-media': Share2,
-  'ui-ux-web': Layers,
-  'tech-digital': Cpu,
+  'ui-ux': Layers,
+  'web-dev': Code2,
+  'ai-automation': Cpu,
 };
 
 export function SkillsSection({ language }: SkillsSectionProps) {
@@ -62,14 +63,19 @@ export function SkillsSection({ language }: SkillsSectionProps) {
             </p>
           </div>
 
-          {/* 4-Category Architectural Grid — Clean Typographic Lists, Zero Fake Percentages */}
+          {/* 5-Category Architectural Grid — Clean Typographic Lists, Zero Fake Percentages */}
           <div className="mt-10 grid grid-cols-1 gap-x-10 gap-y-8 md:grid-cols-2">
-            {copy.categories.map((category) => {
+            {copy.categories.map((category, idx) => {
               const Icon = CATEGORY_ICONS[category.id];
+              const isFullRow =
+                copy.categories.length % 2 === 1 &&
+                idx === copy.categories.length - 1;
               return (
                 <div
                   key={category.id}
-                  className="group border-t pt-5 transition-colors duration-200 hover:border-[var(--accent-primary)]"
+                  className={`group border-t pt-5 transition-colors duration-200 hover:border-[var(--accent-primary)] ${
+                    isFullRow ? 'md:col-span-2' : ''
+                  }`}
                   style={{ borderColor: 'var(--border-strong)' }}
                 >
                   <div className="flex items-center justify-between gap-3">
@@ -102,15 +108,19 @@ export function SkillsSection({ language }: SkillsSectionProps) {
                   </div>
 
                   <ul
-                    className="mt-4 divide-y border-t"
+                    className={`mt-4 border-t ${
+                      isFullRow
+                        ? 'grid grid-cols-1 gap-x-10 md:grid-cols-2'
+                        : 'divide-y'
+                    }`}
                     style={{ borderColor: 'var(--border-hairline)' }}
                   >
                     {category.items.map((skillName) => (
                       <li
                         key={skillName}
                         className={`py-2.5 text-sm font-medium ${
-                          isEnglish ? 'leading-[1.55]' : 'leading-[1.75]'
-                        }`}
+                          isFullRow ? 'border-b' : ''
+                        } ${isEnglish ? 'leading-[1.55]' : 'leading-[1.75]'}`}
                         style={{
                           color: 'var(--ink-secondary)',
                           borderColor: 'var(--border-hairline)',
